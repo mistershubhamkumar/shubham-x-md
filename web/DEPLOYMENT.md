@@ -12,7 +12,7 @@ The code is already pushed. Go to: https://github.com/mistershubhamkumar/shubham
 4. Connect your GitHub repo `mistershubhamkumar/shubham-x-md`
 
 ### Step 3: Configure Render
-- **Name**: `levanter-device-dashboard`
+- **Name**: `shubham-md-lite-dashboard`
 - **Root Directory**: `web`
 - **Build Command**: `npm install`
 - **Start Command**: `npm start`
@@ -25,7 +25,7 @@ The code is already pushed. Go to: https://github.com/mistershubhamkumar/shubham
 ### Step 4: Deploy
 Click "Create Web Service" → Render auto-deploys
 
-**Your URL will be**: `https://levanter-device-dashboard.onrender.com`
+**Your URL will be**: `https://shubham-md-lite-dashboard.onrender.com`
 
 ---
 
@@ -43,7 +43,7 @@ heroku login
 ### Step 3: Create Heroku App
 ```bash
 cd web
-heroku create levanter-device-dashboard
+heroku create shubham-md-lite-dashboard
 ```
 
 ### Step 4: Set Environment Variables
@@ -59,7 +59,7 @@ heroku config:set NODE_ENV=production
 git push heroku master
 ```
 
-**Your URL will be**: `https://levanter-device-dashboard.herokuapp.com`
+**Your URL will be**: `https://shubham-md-lite-dashboard.herokuapp.com`
 
 ---
 
@@ -154,7 +154,7 @@ EOF
 ### Step 5: Start with PM2
 ```bash
 npm install -g pm2
-pm2 start server.js --name "levanter-device-dashboard"
+pm2 start server.js --name "shubham-md-lite-dashboard"
 pm2 save
 pm2 startup
 ```
@@ -211,7 +211,7 @@ Your site: `http://your-domain.com`
    ```
 7. **Click Deploy** ✅
 
-**Your live site**: `https://levanter-device-dashboard.onrender.com`
+**Your live site**: `https://shubham-md-lite-dashboard.onrender.com`
 
 ---
 
@@ -220,7 +220,7 @@ Your site: `http://your-domain.com`
 After deployment, update your bot's `.env`:
 
 ```env
-DEVICE_DASHBOARD_URL=https://levanter-device-dashboard.onrender.com
+DEVICE_DASHBOARD_URL=https://shubham-md-lite-dashboard.onrender.com
 API_MODE=true
 API_KEY=your-secret-key
 ```
@@ -238,7 +238,7 @@ The dashboard will now connect to your live bot! 🎉
 
 ### Check Logs on VPS:
 ```bash
-pm2 logs levanter-device-dashboard
+pm2 logs shubham-md-lite-dashboard
 ```
 
 ---
@@ -258,7 +258,7 @@ kill -9 <PID>
 
 ### Need to restart?
 ```bash
-pm2 restart levanter-device-dashboard
+pm2 restart shubham-md-lite-dashboard
 # or on Render: just push a new commit
 ```
 
@@ -268,4 +268,4 @@ pm2 restart levanter-device-dashboard
 
 Your WhatsApp Device Connection Dashboard is live!
 
-📱 Open the URL and start connecting WhatsApp devices to your Levanter bot.
+📱 Open the URL and start connecting WhatsApp devices to your Shubham Md Lite bot.

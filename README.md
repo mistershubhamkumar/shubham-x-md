@@ -1,4 +1,4 @@
-# WhatsApp MD User Bot (Levanter)
+# Shubham Md Lite — WhatsApp MD User Bot
 
 A powerful, feature-rich WhatsApp bot with multi-session support, plugin
 system, group moderation, media tools, and an optional **API** for
@@ -258,7 +258,7 @@ bash <(curl -fsSL http://bit.ly/43JqREw)
 4. **Clone & install:**
 
    ```sh
-   git clone https://github.com/lyfe00011/levanter botName
+   git clone https://github.com/mistershubhamkumar/shubham-x-md botName
    cd botName
    yarn install
    ```
@@ -268,7 +268,7 @@ bash <(curl -fsSL http://bit.ly/43JqREw)
    ```sh
    SESSION_ID=your_session_id_here
    PREFIX=.
-   STICKER_PACKNAME=LyFE
+   STICKER_PACKNAME=Shubham Md Lite
    ALWAYS_ONLINE=false
    RMBG_KEY=null
    LANGUAG=en

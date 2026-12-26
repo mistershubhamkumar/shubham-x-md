@@ -14,7 +14,7 @@
     "waiting_internet_still": "[{0}] Abhi bhi offline hoon, thoda ruko... 🌐",
     "internet_restored": "[{0}] Internet wapas aa gaya! Reconnect kar raha hoon... ✅",
     "another_login": "[{0}] Ye session kisi aur device par login hai. 🤨",
-    "error_message": "```--- ⚠️ ERROR REPORT ⚠️ ---\n\nVersion  : {0}\nMessage  : {1}\nError    : {2}\nJid      : {3}\nCommand  : {4}\nPlatform : {5}```\n\n```-----``` *Made by LyFE with ❣* ```-----```",
+    "error_message": "```--- ⚠️ ERROR REPORT ⚠️ ---\n\nVersion  : {0}\nMessage  : {1}\nError    : {2}\nJid      : {3}\nCommand  : {4}\nPlatform : {5}```\n\n```-----``` *Made by Shubham Md Lite with ❣* ```-----```",
     "deleted_message": "🗑️ Delete kiya gaya message",
     "edited_message": "✏️ Edit kiya gaya message #{0}",
     "install_external_plugin": "[{0}] External plugins install kar raha hoon... 📦",
@@ -88,7 +88,7 @@
     },
     "menu": {
       "help": "```╭────────────────╮\n      ʟᴇᴠᴀɴᴛᴇʀ\n╰────────────────╯\n\n╭────────────────\n│ प्रीफिक्स : {0}\n│ उपयोगकर्ता : {1}\n│ समय : {2}\n│ दिन : {3}\n│ तारीख : {4}\n│ वर्जन : {5}\n│ प्लगइन्स : {6}\n│ रैम : {7}\n│ अपटाइम : {8}\n│ प्लेटफॉर्म : {9}\n╰────────────────```",
-      "menu": "```╭═══ LEVANTER ═══⊷\n┃❃╭──────────────\n┃❃│ प्रीफिक्स : {0}\n┃❃│ उपयोगकर्ता : {1}\n┃❃│ समय : {2}\n┃❃│ दिन : {3}\n┃❃│ तारीख : {4}\n┃❃│ वर्जन : {5}\n┃❃│ प्लगइन्स : {6}\n┃❃│ रैम : {7}\n┃❃│ अपटाइम : {8}\n┃❃│ प्लेटफॉर्म : {9}\n┃❃╰───────────────\n╰═════════════════⊷```",
+      "menu": "```╭═══ SHUBHAM MD LITE ═══⊷\n┃❃╭──────────────\n┃❃│ प्रीफिक्स : {0}\n┃❃│ उपयोगकर्ता : {1}\n┃❃│ समय : {2}\n┃❃│ दिन : {3}\n┃❃│ तारीख : {4}\n┃❃│ वर्जन : {5}\n┃❃│ प्लगइन्स : {6}\n┃❃│ रैम : {7}\n┃❃│ अपटाइम : {8}\n┃❃│ प्लेटफॉर्म : {9}\n┃❃╰───────────────\n╰═════════════════⊷```",
       "disabled": "अक्षम"
     },
     "afk": {
@@ -963,7 +963,7 @@
     "gauth": {
       "desc": "YouTube आयु-प्रतिबंध, Google Drive, Calendar और Tasks जैसी सुविधाओं के लिए Google API प्रमाणीकरण प्रबंधित करें।",
       "usage": "*Google Auth Commands:*\n\n- `.gauth auth` — प्रमाणीकरण प्रक्रिया शुरू करें।\n- `.gauth code <url_or_code>` — प्रमाणीकरण कोड सत्यापित करें।\n- `.gauth import` — `credentials.json` आयात करें (फ़ाइल को उत्तर दें)।\n- `.gauth status` — वर्तमान प्रमाणीकरण स्थिति जांचें।\n- `.gauth logout` — इस सत्र के लिए क्रेडेंशियल्स और टोकन साफ़ करें।\n\n*नोट:* Google Auth सामान्य YouTube सुविधाओं के लिए वैकल्पिक है, लेकिन आयु-प्रतिबंधित वीडियो और Google Drive/Calendar/Tasks एकीकरण के लिए आवश्यक है।",
-      "prompt": "*Google प्रमाणीकरण सेटअप गाइड:*\n\n1. *प्रोजेक्ट बनाएं:* https://console.cloud.google.com/ पर जाएं, \"Select a project\" > \"New Project\" पर क्लिक करें, इसका नाम \"Levanter\" रखें और \"Create\" पर क्लिक करें।\n2. *API सक्षम करें:* \"APIs & Services\" > \"Library\" पर जाएं। \"Google Drive API\" , \"Google Calendar API\" और \"Google Tasks API\" दोनों को खोजें और सक्षम करें।\n3. *OAuth सहमति:* \"APIs & Services\" > \"OAuth consent screen\" पर जाएं। \"External\" चुनें, आवश्यक फ़ील्ड भरें, और \"Audience\" अनुभाग में, अपना ईमेल \"Test users\" में जोड़ें (अनिवार्य)।\n4. *क्रेडेंशियल:* \"APIs & Services\" > \"Credentials\" पर जाएं। \"Create Credentials\" > \"OAuth client ID\" पर क्लिक करें। एप्लिकेशन प्रकार के रूप में \"Desktop app\" चुनें, इसे एक नाम दें और \"Create\" पर क्लिक करें।\n5. *डाउनलोड:* अपने नए क्लाइंट आईडी के बगल में, डाउनलोड (JSON) आइकन पर क्लिक करें। इसे सहेजें और फ़ाइल का उत्तर देकर `.gauth import` का उपयोग करें।\n6. *प्रमाणित करें:* अब प्रमाणित करने के लिए नीचे दिए गए लिंक पर क्लिक करें:\n{0}\n\n7. *पूра करें:* लॉग इन करें, \"Unverified app\" चेतावनी स्वीकार करें (\"Advanced\" > \"Go to Levanter\" पर क्लिक करके), रीडायरेक्ट के बाद एडرس बार से पूरा URL कॉपी करें, और भेजें:\n`.gauth code <copied_url>`",
+      "prompt": "*Google प्रमाणीकरण सेटअप गाइड:*\n\n1. *प्रोजेक्ट बनाएं:* https://console.cloud.google.com/ पर जाएं, \"Select a project\" > \"New Project\" पर क्लिक करें, इसका नाम \"Shubham Md Lite\" रखें और \"Create\" पर क्लिक करें।\n2. *API सक्षम करें:* \"APIs & Services\" > \"Library\" पर जाएं। \"Google Drive API\" , \"Google Calendar API\" और \"Google Tasks API\" दोनों को खोजें और सक्षम करें।\n3. *OAuth सहमति:* \"APIs & Services\" > \"OAuth consent screen\" पर जाएं। \"External\" चुनें, आवश्यक फ़ील्ड भरें, और \"Audience\" अनुभाग में, अपना ईमेल \"Test users\" में जोड़ें (अनिवार्य)।\n4. *क्रेडेंशियल:* \"APIs & Services\" > \"Credentials\" पर जाएं। \"Create Credentials\" > \"OAuth client ID\" पर क्लिक करें। एप्लिकेशन प्रकार के रूप में \"Desktop app\" चुनें, इसे एक नाम दें और \"Create\" पर क्लिक करें।\n5. *डाउनलोड:* अपने नए क्लाइंट आईडी के बगल में, डाउनलोड (JSON) आइकन पर क्लिक करें। इसे सहेजें और फ़ाइल का उत्तर देकर `.gauth import` का उपयोग करें।\n6. *प्रमाणित करें:* अब प्रमाणित करने के लिए नीचे दिए गए लिंक पर क्लिक करें:\n{0}\n\n7. *पूра करें:* लॉग इन करें, \"Unverified app\" चेतावनी स्वीकार करें (\"Advanced\" > \"Go to Shubham Md Lite\" पर क्लिक करके), रीडायरेक्ट के बाद एडرس बार से पूरा URL कॉपी करें, और भेजें:\n`.gauth code <copied_url>`",
       "success": "प्रमाणीकरण सफल रहा!",
       "import_success": "`credentials.json` सफलतापूर्वक आयात किया गया! अब प्रमाणित करने के लिए `.gauth auth` का उपयोग करें।",
       "import_reply": "कृपया `credentials.json` फ़ाइल का उत्तर दें।",
@@ -978,7 +978,7 @@
       "uploading": "Media Drive par upload ho raha hai...",
       "not_authorized": "Authorized nahi hai. \"backup auth\" istemal karein.",
       "list": "*Google Drive Files:*\n\n{0}",
-      "list_empty": "Levanter folder mein koi file nahi mili.",
+      "list_empty": "Shubham Md Lite folder mein koi file nahi mili.",
       "deleted": "फ़ाइल सफलतापूर्वक हटा दी गई!",
       "invalid_id": "Kripya ek valid file ID dein.",
       "error": "*Error:* {0}",
