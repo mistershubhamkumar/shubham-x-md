@@ -3,6 +3,24 @@ const { Client, logger } = require('./lib/client')
 const { DATABASE, VERSION } = require('./config')
 const { stopInstance } = require('./lib/pm2')
 
+// QR wala koi zikr log me na aaye
+const _loggerInfo = logger.info.bind(logger)
+logger.info = (...args) => {
+  const text = args
+    .map((a) => (typeof a === 'string' ? a : (a && (a.msg || a.message)) || ''))
+    .join(' ')
+  if (/generating qr/i.test(text)) return
+  return _loggerInfo(...args)
+}
+const _loggerError = logger.error.bind(logger)
+logger.error = (...args) => {
+  const text = args
+    .map((a) => (typeof a === 'string' ? a : (a && (a.message || a.msg)) || ''))
+    .join(' ')
+  if (/qr refs attempts ended/i.test(text)) return
+  return _loggerError(...args)
+}
+
 const start = async () => {
   logger.info(`Shubham Md Lite ${VERSION}`)
 
