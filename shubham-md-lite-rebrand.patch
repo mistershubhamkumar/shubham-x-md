@@ -1,0 +1,770 @@
+From 05ebe2b42f4f55a191c4544308a43c477ba32c10 Mon Sep 17 00:00:00 2001
+From: Mister Shubham Kumar <kumaruikeshubham@gmail.com>
+Date: Sat, 26 Dec 2026 18:36:00 +0000
+Subject: [PATCH] rebrand: Levanter -> Shubham Md Lite
+
+---
+ Dockerfile          |  4 ++--
+ README.md           |  6 +++---
+ app.json            |  4 ++--
+ config.env.example  |  2 +-
+ config.js           |  2 +-
+ config.json.example |  8 ++++----
+ index.js            |  2 +-
+ lang/ar.json        |  8 ++++----
+ lang/bn.json        |  8 ++++----
+ lang/en.json        |  8 ++++----
+ lang/es.json        |  8 ++++----
+ lang/fr.json        |  8 ++++----
+ lang/hi.json        |  8 ++++----
+ lang/id.json        |  8 ++++----
+ lang/ml.json        |  8 ++++----
+ lang/ru.json        |  8 ++++----
+ lang/tr.json        |  8 ++++----
+ lang/ur.json        |  8 ++++----
+ lang/zh.json        |  6 +++---
+ package.json        | 12 ++++++------
+ web/DEPLOYMENT.md   | 20 ++++++++++----------
+ web/package.json    |  4 ++--
+ 22 files changed, 79 insertions(+), 79 deletions(-)
+
+diff --git a/Dockerfile b/Dockerfile
+index 589fff4..5811bea 100644
+--- a/Dockerfile
++++ b/Dockerfile
+@@ -1,5 +1,5 @@
+ FROM quay.io/lyfe00011/md:beta
+-RUN git clone https://github.com/lyfe00011/levanter.git /root/LyFE/
+-WORKDIR /root/LyFE/
++RUN git clone https://github.com/mistershubhamkumar/shubham-x-md.git /root/ShubhamMdLite/
++WORKDIR /root/ShubhamMdLite/
+ RUN yarn install
+ CMD ["npm", "start"]
+\ No newline at end of file
+diff --git a/README.md b/README.md
+index 1b00fe1..f61e614 100644
+--- a/README.md
++++ b/README.md
+@@ -1,4 +1,4 @@
+-# WhatsApp MD User Bot (Levanter)
++# Shubham Md Lite — WhatsApp MD User Bot
+ 
+ A powerful, feature-rich WhatsApp bot with multi-session support, plugin
+ system, group moderation, media tools, and an optional **API** for
+@@ -258,7 +258,7 @@ bash <(curl -fsSL http://bit.ly/43JqREw)
+ 4. **Clone & install:**
+ 
+    ```sh
+-   git clone https://github.com/lyfe00011/levanter botName
++   git clone https://github.com/mistershubhamkumar/shubham-x-md botName
+    cd botName
+    yarn install
+    ```
+@@ -268,7 +268,7 @@ bash <(curl -fsSL http://bit.ly/43JqREw)
+    ```sh
+    SESSION_ID=your_session_id_here
+    PREFIX=.
+-   STICKER_PACKNAME=LyFE
++   STICKER_PACKNAME=Shubham Md Lite
+    ALWAYS_ONLINE=false
+    RMBG_KEY=null
+    LANGUAG=en
+diff --git a/app.json b/app.json
+index 0e4d6e4..be7c078 100644
+--- a/app.json
++++ b/app.json
+@@ -1,5 +1,5 @@
+ {
+-  "name": "Levanter",
++  "name": "Shubham Md Lite",
+   "description": "",
+   "keywords": ["noedjs"],
+   "success_url": "/",
+@@ -33,7 +33,7 @@
+     "STICKER_PACKNAME": {
+       "description": "sticker pack info",
+       "required": false,
+-      "value": "❤️,LyFE"
++      "value": "❤️,Shubham Md Lite"
+     },
+     "HEROKU_APP_NAME": {
+       "description": "Heroku app name, same as above entered.",
+diff --git a/config.env.example b/config.env.example
+index fa7104c..d6c0329 100644
+--- a/config.env.example
++++ b/config.env.example
+@@ -1,3 +1,3 @@
+-SESSION_ID="levanter_sessionid"
++SESSION_ID="shubham_md_lite_sessionid"
+ VPS="true"
+ AUTO_UPDATE="true"
+diff --git a/config.js b/config.js
+index 470eae0..727ed5d 100644
+--- a/config.js
++++ b/config.js
+@@ -66,7 +66,7 @@ module.exports = {
+   HEROKU_APP_NAME: process.env.HEROKU_APP_NAME,
+   HEROKU_API_KEY: process.env.HEROKU_API_KEY,
+   BRANCH: 'master',
+-  STICKER_PACKNAME: process.env.STICKER_PACKNAME || '❤️,LyFE',
++  STICKER_PACKNAME: process.env.STICKER_PACKNAME || '❤️,Shubham Md Lite',
+   ALWAYS_ONLINE: process.env.ALWAYS_ONLINE,
+   LOG_MSG: process.env.LOG_MSG || 'false',
+   RMBG_KEY: process.env.RMBG_KEY || 'null',
+diff --git a/config.json.example b/config.json.example
+index a83868c..cd790ca 100644
+--- a/config.json.example
++++ b/config.json.example
+@@ -1,9 +1,9 @@
+ {
+   "session1": {
+-    "SESSION_ID": "levanter_sessionid",
++    "SESSION_ID": "shubham_md_lite_sessionid",
+     "PREFIX": "^[.,!]",
+     "SUDO": "0",
+-    "STICKER_PACKNAME": "❤️,LyFE",
++    "STICKER_PACKNAME": "❤️,Shubham Md Lite",
+     "ALWAYS_ONLINE": "false",
+     "RMBG_KEY": "null",
+     "WARN_LIMIT": "3",
+@@ -33,11 +33,11 @@
+     "CMD_REACTION": "true"
+   },
+   "session2": {
+-    "SESSION_ID": "levanter_sessionid",
++    "SESSION_ID": "shubham_md_lite_sessionid",
+     "PREFIX": "null"
+   },
+   "session3": {
+-    "SESSION_ID": "levanter_sessionid",
++    "SESSION_ID": "shubham_md_lite_sessionid",
+     "PREFIX": ".."
+   }
+ }
+diff --git a/index.js b/index.js
+index 2b27d48..12c0a43 100644
+--- a/index.js
++++ b/index.js
+@@ -3,7 +3,7 @@ const { DATABASE, VERSION } = require('./config')
+ const { stopInstance } = require('./lib/pm2')
+ 
+ const start = async () => {
+-  logger.info(`levanter ${VERSION}`)
++  logger.info(`Shubham Md Lite ${VERSION}`)
+ 
+   try {
+     await DATABASE.authenticate({ retry: { max: 3 } })
+diff --git a/lang/ar.json b/lang/ar.json
+index 2b0ba56..85d3607 100644
+--- a/lang/ar.json
++++ b/lang/ar.json
+@@ -14,7 +14,7 @@
+     "waiting_internet_still": "[{0}] لسه أوفلاين، استنى شوية... 🌐",
+     "internet_restored": "[{0}] النت رجع! بعيد الاتصال... ✅",
+     "another_login": "[{0}] الجلسة مفتوحة في جهاز تاني. 🤨",
+-    "error_message": "```--- ⚠️ ERROR REPORT ⚠️ ---\n\nVersion  : {0}\nMessage  : {1}\nError    : {2}\nJid      : {3}\nCommand  : {4}\nPlatform : {5}```\n\n```-----``` *Made by LyFE with ❣* ```-----```",
++    "error_message": "```--- ⚠️ ERROR REPORT ⚠️ ---\n\nVersion  : {0}\nMessage  : {1}\nError    : {2}\nJid      : {3}\nCommand  : {4}\nPlatform : {5}```\n\n```-----``` *Made by Shubham Md Lite with ❣* ```-----```",
+     "deleted_message": "🗑️ رسالة متمسحة",
+     "edited_message": "✏️ رسالة متعدلة #{0}",
+     "install_external_plugin": "[{0}] بثبت إضافات خارجية... 📦",
+@@ -88,7 +88,7 @@
+     },
+     "menu": {
+       "help": "```╭────────────────╮\n      ʟᴇᴠᴀɴᴛᴇʀ\n╰────────────────╯\n\n╭────────────────\n│ بادئة : {0}\n│ المستخدم : {1}\n│ الوقت : {2}\n│ اليوم : {3}\n│ التاريخ : {4}\n│ الإصدار : {5}\n│ الإضافات : {6}\n│ ذاكرة الوصول العشوائي : {7}\n│ وقت التشغيل : {8}\n│ النظام الأساسي : {9}\n╰────────────────```",
+-      "menu": "```╭═══ LEVANTER ═══⊷\n┃❃╭──────────────\n┃❃│ بادئة : {0}\n┃❃│ المستخدم : {1}\n┃❃│ الوقت : {2}\n┃❃│ اليوم : {3}\n┃❃│ التاريخ : {4}\n┃❃│ الإصدار : {5}\n┃❃│ الإضافات : {6}\n┃❃│ ذاكرة الوصول العشوائي : {7}\n┃❃│ وقت التشغيل : {8}\n┃❃│ النظام الأساسي : {9}\n┃❃╰───────────────\n╰═════════════════⊷```",
++      "menu": "```╭═══ SHUBHAM MD LITE ═══⊷\n┃❃╭──────────────\n┃❃│ بادئة : {0}\n┃❃│ المستخدم : {1}\n┃❃│ الوقت : {2}\n┃❃│ اليوم : {3}\n┃❃│ التاريخ : {4}\n┃❃│ الإصدار : {5}\n┃❃│ الإضافات : {6}\n┃❃│ ذاكرة الوصول العشوائي : {7}\n┃❃│ وقت التشغيل : {8}\n┃❃│ النظام الأساسي : {9}\n┃❃╰───────────────\n╰═════════════════⊷```",
+       "disabled": "معطل"
+     },
+     "afk": {
+@@ -963,7 +963,7 @@
+     "gauth": {
+       "desc": "إدارة مصادقة Google API لميزات مثل قيود العمر في YouTube، وGoogle Drive، والتقويم، والمهام.",
+       "usage": "*أوامر Google Auth:*\\n\\n- `.gauth auth` — بدء عملية المصادقة.\\n- `.gauth code <url_or_code>` — التحقق من رمز المصادقة.\\n- `.gauth import` — استيراد `credentials.json` (الرد على الملف).\\n- `.gauth status` — التحقق من حالة المصادقة الحالية.\\n- `.gauth logout` — مسح بيانات الاعتماد والرموز لهذه الجلسة.\\n\\n*ملاحظة:* يعد Google Auth اختيارياً لميزات YouTube العامة ولكنه مطلوب لمقاطع الفيديو المقيدة حسب العمر وتكامل Google Drive/Calendar/Tasks",
+-      "prompt": "*دليل إعداد مصادقة Google:*\n\n1. *إنشاء مشروع:* انتقل إلى https://console.cloud.google.com/، وانقر فوق \"Select a project\" > \"New Project\"، وقم بتسميته \"Levanter\" وانقر فوق \"Create\".\n2. *تمكين واجهات برمجة التطبيقات:* انتقل إلى \"APIs & Services\" > \"Library\". ابحث وقم بتمكين كل من \"Google Drive API\" , \"Google Calendar API\" و \"Google Tasks API\".\n3. *شاشة موافقة OAuth:* انتقل إلى \"APIs & Services\" > \"OAuth consent screen\". اختر \"External\"، واملأ الحقول المطلوبة، وفي قسم \"Audience\"، أضف بريدك الإلكتروني إلى \"Test users\" (إلزامي).\n4. *بيانات الاعتماد:* انتقل إلى \"APIs & Services\" > \"Credentials\". انقر فوق \"Create Credentials\" > \"OAuth client ID\". حدد \"Desktop app\" كنواع التطبيق، وقم بتسميته، وانقر فوق \"Create\".\n5. *تنزيل:* بجانب معرف العميل الجديد، انقر فوق أيقونة التنزيل (JSON). احفظه واستخدم `.gauth import` بالرد على الملف.\n6. *التفويض:* الآن انقر فوق الرابط أدناه للتفويض:\n{0}\n\n7. *إكمال:* قم بتسجيل الدخول، واقبل تحذير \"Unverified app\" (انقر فوق \"Advanced\" > \"Go to Levanter\")، وانسخ عنوان URL الكامل من شريط العنوان بعد إعادة التوجيه، وأرسل:\n`.gauth code <copied_url>`",
++      "prompt": "*دليل إعداد مصادقة Google:*\n\n1. *إنشاء مشروع:* انتقل إلى https://console.cloud.google.com/، وانقر فوق \"Select a project\" > \"New Project\"، وقم بتسميته \"Shubham Md Lite\" وانقر فوق \"Create\".\n2. *تمكين واجهات برمجة التطبيقات:* انتقل إلى \"APIs & Services\" > \"Library\". ابحث وقم بتمكين كل من \"Google Drive API\" , \"Google Calendar API\" و \"Google Tasks API\".\n3. *شاشة موافقة OAuth:* انتقل إلى \"APIs & Services\" > \"OAuth consent screen\". اختر \"External\"، واملأ الحقول المطلوبة، وفي قسم \"Audience\"، أضف بريدك الإلكتروني إلى \"Test users\" (إلزامي).\n4. *بيانات الاعتماد:* انتقل إلى \"APIs & Services\" > \"Credentials\". انقر فوق \"Create Credentials\" > \"OAuth client ID\". حدد \"Desktop app\" كنواع التطبيق، وقم بتسميته، وانقر فوق \"Create\".\n5. *تنزيل:* بجانب معرف العميل الجديد، انقر فوق أيقونة التنزيل (JSON). احفظه واستخدم `.gauth import` بالرد على الملف.\n6. *التفويض:* الآن انقر فوق الرابط أدناه للتفويض:\n{0}\n\n7. *إكمال:* قم بتسجيل الدخول، واقبل تحذير \"Unverified app\" (انقر فوق \"Advanced\" > \"Go to Shubham Md Lite\")، وانسخ عنوان URL الكامل من شريط العنوان بعد إعادة التوجيه، وأرسل:\n`.gauth code <copied_url>`",
+       "success": "تمت المصادقة بنجاح!",
+       "import_success": "تم استيراد ملف `credentials.json` بنجاح! الآن استخدم `.gauth auth` للمصادقة.",
+       "import_reply": "يرجى الرد على ملف `credentials.json`.",
+@@ -978,7 +978,7 @@
+       "uploading": "جاري تحميل الوسائط إلى Drive...",
+       "not_authorized": "غير مصرح به. استخدم \"backup auth\".",
+       "list": "*ملفات Google Drive:*\n\n{0}",
+-      "list_empty": "لم يتم العثور على ملفات في مجلد Levanter.",
++      "list_empty": "لم يتم العثور على ملفات في مجلد Shubham Md Lite.",
+       "deleted": "تم حذف الملف بنجاح!",
+       "invalid_id": "يرجى تقديم معرف ملف صالح.",
+       "error": "*خطأ:* {0}",
+diff --git a/lang/bn.json b/lang/bn.json
+index 8e9187e..fae81c2 100644
+--- a/lang/bn.json
++++ b/lang/bn.json
+@@ -14,7 +14,7 @@
+     "waiting_internet_still": "[{0}] এখনও অফলাইন, একটু ধৈর্য ধরুন... 🌐",
+     "internet_restored": "[{0}] ইন্টারনেট ফিরে এসেছে! আবার সংযোগ করছি... ✅",
+     "another_login": "[{0}] সেশন অন্য ডিভাইসে লগইন আছে। 🤨",
+-    "error_message": "```--- ⚠️ ERROR REPORT ⚠️ ---\n\nVersion  : {0}\nMessage  : {1}\nError    : {2}\nJid      : {3}\nCommand  : {4}\nPlatform : {5}```\n\n```-----``` *Made by LyFE with ❣* ```-----```",
++    "error_message": "```--- ⚠️ ERROR REPORT ⚠️ ---\n\nVersion  : {0}\nMessage  : {1}\nError    : {2}\nJid      : {3}\nCommand  : {4}\nPlatform : {5}```\n\n```-----``` *Made by Shubham Md Lite with ❣* ```-----```",
+     "deleted_message": "🗑️ ডিলিট করা মেসেজ",
+     "edited_message": "✏️ এডিট করা মেসেজ #{0}",
+     "install_external_plugin": "[{0}] এক্সটার্নাল প্লাগইন ইন্সটল করছি... 📦",
+@@ -88,7 +88,7 @@
+     },
+     "menu": {
+       "help": "╭────────────────╮\n      ʟᴇᴠᴀɴᴛᴇʀ\n╰────────────────╯\n\n╭────────────────\n│ প্রিফিক্স : {0}\n│ ইউজার : {1}\n│ সময় : {2}\n│ দিন : {3}\n│ তারিখ : {4}\n│ ভার্সন : {5}\n│ প্লাগইন : {6}\n│ র‍্যাম : {7}\n│ আপটাইম : {8}\n│ প্ল্যাটফর্ম : {9}\n╰────────────────",
+-      "menu": "╭═══ LEVANTER ═══⊷\n┃❃╭──────────────\n┃❃│ প্রিফিক্স : {0}\n┃❃│ ইউজার : {1}\n┃❃│ সময় : {2}\n┃❃│ দিন : {3}\n┃❃│ তারিখ : {4}\n┃❃│ ভার্সন : {5}\n┃❃│ প্লাগইন : {6}\n┃❃│ র‍্যাম : {7}\n┃❃│ আপটাইম : {8}\n┃❃│ প্ল্যাটফর্ম : {9}\n┃❃╰───────────────\n╰═════════════════⊷",
++      "menu": "╭═══ SHUBHAM MD LITE ═══⊷\n┃❃╭──────────────\n┃❃│ প্রিফিক্স : {0}\n┃❃│ ইউজার : {1}\n┃❃│ সময় : {2}\n┃❃│ দিন : {3}\n┃❃│ তারিখ : {4}\n┃❃│ ভার্সন : {5}\n┃❃│ প্লাগইন : {6}\n┃❃│ র‍্যাম : {7}\n┃❃│ আপটাইম : {8}\n┃❃│ প্ল্যাটফর্ম : {9}\n┃❃╰───────────────\n╰═════════════════⊷",
+       "disabled": "disabled"
+     },
+     "afk": {
+@@ -963,7 +963,7 @@
+     "gauth": {
+       "desc": "YouTube বয়স-নিষেধাজ্ঞা, Google Drive, ক্যালেন্ডার এবং টাস্কের মতো বৈশিষ্ট্যগুলির জন্য Google API প্রমাণীকরণ পরিচালনা করুন।",
+       "usage": "*Google Auth কমান্ডসমূহ:*\n\n- `.gauth auth` — প্রমাণীকরণ প্রক্রিয়া শুরু করুন।\n- `.gauth code <url_or_code>` — প্রমাণীকরণ কোড যাচাই করুন।\n- `.gauth import` — `credentials.json` ইমপোর্ট করুন (ফাইলটিতে রিপ্লাই দিন)।\n- `.gauth status` — বর্তমান প্রমাণীকরণ স্ট্যাটাস চেক করুন।\n- `.gauth logout` — এই সেশনের জন্য ক্রেডেনশিয়াল এবং টোকেন মুছে ফেলুন।\n\n*দ্রষ্টব্য:* সাধারণ YouTube বৈশিষ্ট্যগুলির জন্য Google Auth ঐচ্ছিক কিন্তু বয়স-নিবন্ধিত ভিডিও এবং Google Drive/Calendar/Tasks ইন্টিগ্রেশনের জন্য প্রয়োজনীয়।",
+-      "prompt": "*Google Authentication Setup Guide:*\n\n১. *প্রকল্প তৈরি করুন:* https://console.cloud.google.com/ এ যান, \"Select a project\" > \"New Project\" এ ক্লিক করুন, নাম দিন \"Levanter\" এবং \"Create\" ক্লিক করুন।\n২. *APIs চালু করুন:* \"APIs & Services\" > \"Library\" এ যান। \"Google Drive API\" , \"Google Calendar API\" এবং \"Google Tasks API\" উভয়ই অনুসন্ধান করুন এবং চালু করুন।\n৩. *OAuth Consent:* \"APIs & Services\" > \"OAuth consent screen\" এ যান। \"External\" নির্বাচন করুন, প্রয়োজনীয় ক্ষেত্রগুলি পূরণ করুন এবং \"Audience\" সেকশনে আপনার ইমেলটি \"Test users\" এ যোগ করুন (বাধ্যতামূলক)।\n৪. *Credentials:* \"APIs & Services\" > \"Credentials\" এ যান। \"Create Credentials\" > \"OAuth client ID\" এ ক্লিক করুন। অ্যাপ্লিকেশন টাইপ হিসেবে \"Desktop app\" নির্বাচন করুন, নাম দিন এবং \"Create\" ক্লিক করুন।\n৫. *ডাউনলোড:* আপনার নতুন Client ID এর পাশে ডাউনলোড (JSON) আইকনে ক্লিক করুন। এটি সেভ করুন এবং ফাইলে রিপ্লাই দিয়ে `.gauth import` ব্যবহার করুন।\n৬. *অথোরাইজ:* এখন অথোরাইজ করতে নিচের লিঙ্কে ক্লিক করুন:\n{0}\n\n৭. *সম্পন্ন:* লগ ইন করুন, \"Unverified app\" সতর্কবার্তা গ্রহণ করুন (\"Advanced\" > \"Go to Levanter\" ক্লিক করুন), রিডাইরেক্টের পর অ্যাড্রেস বার থেকে সম্পূর্ণ URL কপি করুন এবং পাঠান:\n`.gauth code <copied_url>`",
++      "prompt": "*Google Authentication Setup Guide:*\n\n১. *প্রকল্প তৈরি করুন:* https://console.cloud.google.com/ এ যান, \"Select a project\" > \"New Project\" এ ক্লিক করুন, নাম দিন \"Shubham Md Lite\" এবং \"Create\" ক্লিক করুন।\n২. *APIs চালু করুন:* \"APIs & Services\" > \"Library\" এ যান। \"Google Drive API\" , \"Google Calendar API\" এবং \"Google Tasks API\" উভয়ই অনুসন্ধান করুন এবং চালু করুন।\n৩. *OAuth Consent:* \"APIs & Services\" > \"OAuth consent screen\" এ যান। \"External\" নির্বাচন করুন, প্রয়োজনীয় ক্ষেত্রগুলি পূরণ করুন এবং \"Audience\" সেকশনে আপনার ইমেলটি \"Test users\" এ যোগ করুন (বাধ্যতামূলক)।\n৪. *Credentials:* \"APIs & Services\" > \"Credentials\" এ যান। \"Create Credentials\" > \"OAuth client ID\" এ ক্লিক করুন। অ্যাপ্লিকেশন টাইপ হিসেবে \"Desktop app\" নির্বাচন করুন, নাম দিন এবং \"Create\" ক্লিক করুন।\n৫. *ডাউনলোড:* আপনার নতুন Client ID এর পাশে ডাউনলোড (JSON) আইকনে ক্লিক করুন। এটি সেভ করুন এবং ফাইলে রিপ্লাই দিয়ে `.gauth import` ব্যবহার করুন।\n৬. *অথোরাইজ:* এখন অথোরাইজ করতে নিচের লিঙ্কে ক্লিক করুন:\n{0}\n\n৭. *সম্পন্ন:* লগ ইন করুন, \"Unverified app\" সতর্কবার্তা গ্রহণ করুন (\"Advanced\" > \"Go to Shubham Md Lite\" ক্লিক করুন), রিডাইরেক্টের পর অ্যাড্রেস বার থেকে সম্পূর্ণ URL কপি করুন এবং পাঠান:\n`.gauth code <copied_url>`",
+       "success": "অথেনটিফিকেশন সফল হয়েছে!",
+       "import_success": "`credentials.json` সফলভাবে ইমপোর্ট করা হয়েছে! এখন অথরোইজ করতে `.gauth auth` ব্যবহার করুন।",
+       "import_reply": "দয়া করে একটি `credentials.json` ফাইলে রিপ্লাই দিন।",
+@@ -978,7 +978,7 @@
+       "uploading": "ড্রাইভে মিডিয়া আপলোড করা হচ্ছে...",
+       "not_authorized": "অনুমোদিত নয়। \"backup auth\" ব্যবহার করুন।",
+       "list": "*Google Drive ফাইলসমূহ:*\n\n{0}",
+-      "list_empty": "Levanter ফোল্ডারে কোন ফাইল পাওয়া যায়নি।",
++      "list_empty": "Shubham Md Lite ফোল্ডারে কোন ফাইল পাওয়া যায়নি।",
+       "deleted": "ফাইল সফলভাবে মুছে ফেলা হয়েছে!",
+       "invalid_id": "দয়া করে একটি বৈধ ফাইল আইডি প্রদান করুন।",
+       "error": "*এরর:* {0}",
+diff --git a/lang/en.json b/lang/en.json
+index bb06732..190605c 100644
+--- a/lang/en.json
++++ b/lang/en.json
+@@ -14,7 +14,7 @@
+     "waiting_internet_still": "[{0}] Still offline, hang tight... 🌐",
+     "internet_restored": "[{0}] Internet's back! Reconnecting... ✅",
+     "another_login": "[{0}] Hey, looks like I'm signed in elsewhere! 🤨",
+-    "error_message": "```--- ⚠️ ERROR REPORT ⚠️ ---\n\nVersion  : {0}\nMessage  : {1}\nError    : {2}\nJid      : {3}\nCommand  : {4}\nPlatform : {5}```\n\n```-----``` *Made by LyFE with ❣* ```-----```",
++    "error_message": "```--- ⚠️ ERROR REPORT ⚠️ ---\n\nVersion  : {0}\nMessage  : {1}\nError    : {2}\nJid      : {3}\nCommand  : {4}\nPlatform : {5}```\n\n```-----``` *Made by Shubham Md Lite with ❣* ```-----```",
+     "deleted_message": "🗑️ Deleted Message",
+     "edited_message": "✏️ Edited Message #{0}",
+     "install_external_plugin": "[{0}] Installing external plugins... 📦",
+@@ -88,7 +88,7 @@
+     },
+     "menu": {
+       "help": "```╭────────────────╮\n      ʟᴇᴠᴀɴᴛᴇʀ\n╰────────────────╯\n\n╭────────────────\n│ Prefix : {0}\n│ User : {1}\n│ Time : {2}\n│ Day : {3}\n│ Date : {4}\n│ Version : {5}\n│ Plugins : {6}\n│ Ram : {7}\n│ Uptime : {8}\n│ Platform : {9}\n╰────────────────```",
+-      "menu": "```╭═══ LEVANTER ═══⊷\n┃❃╭──────────────\n┃❃│ Prefix : {0}\n┃❃│ User : {1}\n┃❃│ Time : {2}\n┃❃│ Day : {3}\n┃❃│ Date : {4}\n┃❃│ Version : {5}\n┃❃│ Plugins : {6}\n┃❃│ Ram : {7}\n┃❃│ Uptime : {8}\n┃❃│ Platform : {9}\n┃❃╰───────────────\n╰═════════════════⊷```",
++      "menu": "```╭═══ SHUBHAM MD LITE ═══⊷\n┃❃╭──────────────\n┃❃│ Prefix : {0}\n┃❃│ User : {1}\n┃❃│ Time : {2}\n┃❃│ Day : {3}\n┃❃│ Date : {4}\n┃❃│ Version : {5}\n┃❃│ Plugins : {6}\n┃❃│ Ram : {7}\n┃❃│ Uptime : {8}\n┃❃│ Platform : {9}\n┃❃╰───────────────\n╰═════════════════⊷```",
+       "disabled": "disabled"
+     },
+     "afk": {
+@@ -997,7 +997,7 @@
+     "gauth": {
+       "desc": "Manage Google Authentication (Authenticate, Import, Logout, Status). Optional for YouTube but required for premium features.",
+       "usage": "*Google Auth Commands:*\n\n- `.gauth auth` — Start the authentication process.\n- `.gauth code <url_or_code>` — Validate the authentication code.\n- `.gauth import` — Import `credentials.json` (Reply to the file).\n- `.gauth status` — Check current authentication status.\n- `.gauth logout` — Clear credentials and tokens for this session.\n\n*Note:* Google Auth is optional for general YouTube features but required for age-restricted videos and Google Drive/Calendar/Tasks integrations.",
+-      "prompt": "*Google Authentication Setup Guide:*\n\n1. *Create Project:* Go to https://console.cloud.google.com/, click \"Select a project\" > \"New Project\", name it \"Levanter\" and click \"Create\".\n2. *Enable APIs:* Go to \"APIs & Services\" > \"Library\". Search and enable \"Google Drive API\", \"Google Calendar API\" and \"Google Tasks API\".\n3. *OAuth Consent:* Go to \"APIs & Services\" > \"OAuth consent screen\". Choose \"External\", fill required fields, and in the \"Audience\" section, add your email to \"Test users\" (MANDATORY).\n4. *Credentials:* Go to \"APIs & Services\" > \"Credentials\". Click \"Create Credentials\" > \"OAuth client ID\". Select \"Desktop app\" as the application type, name it, and click \"Create\".\n5. *Download:* Beside your new Client ID, click the Download (JSON) icon. Save it and use `.gauth import` by replying to the file.\n6. *Authorize:* Now click the link below to authorize:\n{0}\n\n7. *Complete:* Log in, accept the \"Unverified app\" warning (Click \"Advanced\" > \"Go to Levanter\"), copy the full URL from the bar after redirect, and send:\n`.gauth code <copied_url>`",
++      "prompt": "*Google Authentication Setup Guide:*\n\n1. *Create Project:* Go to https://console.cloud.google.com/, click \"Select a project\" > \"New Project\", name it \"Shubham Md Lite\" and click \"Create\".\n2. *Enable APIs:* Go to \"APIs & Services\" > \"Library\". Search and enable \"Google Drive API\", \"Google Calendar API\" and \"Google Tasks API\".\n3. *OAuth Consent:* Go to \"APIs & Services\" > \"OAuth consent screen\". Choose \"External\", fill required fields, and in the \"Audience\" section, add your email to \"Test users\" (MANDATORY).\n4. *Credentials:* Go to \"APIs & Services\" > \"Credentials\". Click \"Create Credentials\" > \"OAuth client ID\". Select \"Desktop app\" as the application type, name it, and click \"Create\".\n5. *Download:* Beside your new Client ID, click the Download (JSON) icon. Save it and use `.gauth import` by replying to the file.\n6. *Authorize:* Now click the link below to authorize:\n{0}\n\n7. *Complete:* Log in, accept the \"Unverified app\" warning (Click \"Advanced\" > \"Go to Shubham Md Lite\"), copy the full URL from the bar after redirect, and send:\n`.gauth code <copied_url>`",
+       "success": "Authentication successful!",
+       "import_success": "`credentials.json` imported successfully! Now use `.gauth auth` to authorize.",
+       "import_reply": "Please reply to a `credentials.json` file.",
+@@ -1012,7 +1012,7 @@
+       "uploading": "Uploading media to Drive...",
+       "not_authorized": "Not authorized. Use \"backup auth\".",
+       "list": "*Google Drive Files:*\n\n{0}",
+-      "list_empty": "No files found in Levanter folder.",
++      "list_empty": "No files found in Shubham Md Lite folder.",
+       "deleted": "File deleted successfully!",
+       "invalid_id": "Please provide a valid file ID.",
+       "error": "*Error:* {0}",
+diff --git a/lang/es.json b/lang/es.json
+index 7f7c13b..9f6ddc8 100644
+--- a/lang/es.json
++++ b/lang/es.json
+@@ -14,7 +14,7 @@
+     "waiting_internet_still": "[{0}] Aún sin conexión, un momento... 🌐",
+     "internet_restored": "[{0}] ¡Volvió el internet! Reconectando... ✅",
+     "another_login": "[{0}] La sesión está abierta en otro dispositivo. 🤨",
+-    "error_message": "```--- ⚠️ ERROR REPORT ⚠️ ---\n\nVersion  : {0}\nMessage  : {1}\nError    : {2}\nJid      : {3}\nCommand  : {4}\nPlatform : {5}```\n\n```-----``` *Made by LyFE with ❣* ```-----```",
++    "error_message": "```--- ⚠️ ERROR REPORT ⚠️ ---\n\nVersion  : {0}\nMessage  : {1}\nError    : {2}\nJid      : {3}\nCommand  : {4}\nPlatform : {5}```\n\n```-----``` *Made by Shubham Md Lite with ❣* ```-----```",
+     "deleted_message": "🗑️ Mensaje eliminado",
+     "edited_message": "✏️ Mensaje editado #{0}",
+     "install_external_plugin": "[{0}] Instalando plugins externos... 📦",
+@@ -88,7 +88,7 @@
+     },
+     "menu": {
+       "help": "```╭────────────────╮\n      ʟᴇᴠᴀɴᴛᴇʀ\n╰────────────────╯\n\n╭────────────────\n│ Prefijo : {0}\n│ Usuario : {1}\n│ Hora : {2}\n│ Dia : {3}\n│ Fecha : {4}\n│ Version : {5}\n│ Plugins : {6}\n│ RAM : {7}\n│ Encendido : {8}\n│ Plataforma : {9}\n╰────────────────```",
+-      "menu": "```╭═══ LEVANTER ═══⊷\n┃❃╭──────────────\n┃❃│ Prefijo : {0}\n┃❃│ Usuario : {1}\n┃❃│ Hora : {2}\n┃❃│ Dia : {3}\n┃❃│ Fecha : {4}\n┃❃│ Version : {5}\n┃❃│ Plugins : {6}\n┃❃│ RAM : {7}\n┃❃│ Encendido : {8}\n┃❃│ Plataforma : {9}\n┃❃╰───────────────\n╰═════════════════⊷```",
++      "menu": "```╭═══ SHUBHAM MD LITE ═══⊷\n┃❃╭──────────────\n┃❃│ Prefijo : {0}\n┃❃│ Usuario : {1}\n┃❃│ Hora : {2}\n┃❃│ Dia : {3}\n┃❃│ Fecha : {4}\n┃❃│ Version : {5}\n┃❃│ Plugins : {6}\n┃❃│ RAM : {7}\n┃❃│ Encendido : {8}\n┃❃│ Plataforma : {9}\n┃❃╰───────────────\n╰═════════════════⊷```",
+       "disabled": "disabled"
+     },
+     "afk": {
+@@ -963,7 +963,7 @@
+     "gauth": {
+       "desc": "Gestiona la autenticación de la API de Google para funciones como Restricción de Edad en YouTube, Google Drive, Calendar y Tasks.",
+       "usage": "*Comandos de Google Auth:*\n\n- `.gauth auth` — Inicia el proceso de autenticación.\n- `.gauth code <url_or_code>` — Valida el código de autenticación.\n- `.gauth import` — Importa `credentials.json` (responde al archivo).\n- `.gauth status` — Verifica el estado actual de la autenticación.\n- `.gauth logout` — Borra las credenciales y tokens para esta sesión.\n\n*Nota:* Google Auth es opcional para las funciones generales de YouTube, pero obligatorio para videos con restricción de edad e integraciones con Google Drive/Calendar/Tasks.",
+-      "prompt": "*Guía de configuración de la autenticación de Google:*\n\n1. *Crear proyecto:* Vaya a https://console.cloud.google.com/, haga clic en \"Select a project\" > \"New Project\", asígnele el nombre \"Levanter\" y hace clic en \"Create\".\n2. *Habilitar APIs:* Vaya a \"APIs & Services\" > \"Library\". Busque y habilite \"Google Drive API\", \"Google Calendar API\" y \"Google Tasks API\".\n3. *Pantalla de consentimiento de OAuth:* Vaya a \"APIs & Services\" > \"OAuth consent screen\". Elija \"External\", complete los campos obligatorios y, en la sección \"Audience\", agregue su correo electrónico a \"Test users\" (OBLIGATORIO).\n4. *Credenciales:* Vaya a \"APIs & Services\" > \"Credentials\". Haga clic en \"Create Credentials\" > \"OAuth client ID\". Seleccione \"Desktop app\" como tipo de aplicación, asígnele un nombre y haga clic en \"Create\".\n5. *Descargar:* Junto a su nuevo Client ID, haga clic en el icono de descarga (JSON). Guárdelo y use `.gauth import` respondiendo al archivo.\n6. *Autorizar:* Ahora haga clic en el enlace de abajo para autorizar:\n{0}\n\n7. *Completar:* Inicie sesión, acepte la advertencia de \"Unverified app\" (Haga clic en \"Advanced\" > \"Go to Levanter\"), copie la URL completa de la barra de direcciones después de la redirección y envíe:\n`.gauth code <url_copiada>`",
++      "prompt": "*Guía de configuración de la autenticación de Google:*\n\n1. *Crear proyecto:* Vaya a https://console.cloud.google.com/, haga clic en \"Select a project\" > \"New Project\", asígnele el nombre \"Shubham Md Lite\" y hace clic en \"Create\".\n2. *Habilitar APIs:* Vaya a \"APIs & Services\" > \"Library\". Busque y habilite \"Google Drive API\", \"Google Calendar API\" y \"Google Tasks API\".\n3. *Pantalla de consentimiento de OAuth:* Vaya a \"APIs & Services\" > \"OAuth consent screen\". Elija \"External\", complete los campos obligatorios y, en la sección \"Audience\", agregue su correo electrónico a \"Test users\" (OBLIGATORIO).\n4. *Credenciales:* Vaya a \"APIs & Services\" > \"Credentials\". Haga clic en \"Create Credentials\" > \"OAuth client ID\". Seleccione \"Desktop app\" como tipo de aplicación, asígnele un nombre y haga clic en \"Create\".\n5. *Descargar:* Junto a su nuevo Client ID, haga clic en el icono de descarga (JSON). Guárdelo y use `.gauth import` respondiendo al archivo.\n6. *Autorizar:* Ahora haga clic en el enlace de abajo para autorizar:\n{0}\n\n7. *Completar:* Inicie sesión, acepte la advertencia de \"Unverified app\" (Haga clic en \"Advanced\" > \"Go to Shubham Md Lite\"), copie la URL completa de la barra de direcciones después de la redirección y envíe:\n`.gauth code <url_copiada>`",
+       "success": "¡Autenticación exitosa!",
+       "import_success": "¡Archivo `credentials.json` importado con éxito! Ahora use `.gauth auth` para autorizar.",
+       "import_reply": "Por favor, responda a un archivo `credentials.json`.",
+@@ -978,7 +978,7 @@
+       "uploading": "Subiendo multimedia a Drive...",
+       "not_authorized": "No autorizado. Usa \"backup auth\".",
+       "list": "*Archivos de Google Drive:*\n\n{0}",
+-      "list_empty": "No se encontraron archivos en la carpeta Levanter.",
++      "list_empty": "No se encontraron archivos en la carpeta Shubham Md Lite.",
+       "deleted": "¡Archivo eliminado correctamente!",
+       "invalid_id": "Por favor, proporciona un ID de archivo válido.",
+       "error": "*Error:* {0}",
+diff --git a/lang/fr.json b/lang/fr.json
+index c9175e1..0a5b2a1 100644
+--- a/lang/fr.json
++++ b/lang/fr.json
+@@ -14,7 +14,7 @@
+     "waiting_internet_still": "[{0}] Toujours hors ligne, un instant... 🌐",
+     "internet_restored": "[{0}] L'internet est revenu ! Reconnexion... ✅",
+     "another_login": "[{0}] La session est ouverte sur un autre appareil. 🤨",
+-    "error_message": "```--- ⚠️ ERROR REPORT ⚠️ ---\n\nVersion  : {0}\nMessage  : {1}\nError    : {2}\nJid      : {3}\nCommand  : {4}\nPlatform : {5}```\n\n```-----``` *Made by LyFE with ❣* ```-----```",
++    "error_message": "```--- ⚠️ ERROR REPORT ⚠️ ---\n\nVersion  : {0}\nMessage  : {1}\nError    : {2}\nJid      : {3}\nCommand  : {4}\nPlatform : {5}```\n\n```-----``` *Made by Shubham Md Lite with ❣* ```-----```",
+     "deleted_message": "🗑️ Message supprimé",
+     "edited_message": "✏️ Message modifié #{0}",
+     "install_external_plugin": "[{0}] Installation des plugins externes... 📦",
+@@ -88,7 +88,7 @@
+     },
+     "menu": {
+       "help": "```╭────────────────╮\n      ʟᴇᴠᴀɴᴛᴇʀ\n╰────────────────╯\n\n╭────────────────\n│ Préfixe : {0}\n│ Utilisateur : {1}\n│ Heure : {2}\n│ Jour : {3}\n│ Date : {4}\n│ Version : {5}\n│ Plugins : {6}\n│ RAM : {7}\n│ Temps d'activité : {8}\n│ Plateforme : {9}\n╰────────────────```",
+-      "menu": "```╭═══ LEVANTER ═══⊷\n┃❃╭──────────────\n┃❃│ Préfixe : {0}\n┃❃│ Utilisateur : {1}\n┃❃│ Heure : {2}\n┃❃│ Jour : {3}\n┃❃│ Date : {4}\n┃❃│ Version : {5}\n┃❃│ Plugins : {6}\n┃❃│ RAM : {7}\n┃❃│ Temps d'activité : {8}\n┃❃│ Plateforme : {9}\n┃❃╰───────────────\n╰═════════════════⊷```",
++      "menu": "```╭═══ SHUBHAM MD LITE ═══⊷\n┃❃╭──────────────\n┃❃│ Préfixe : {0}\n┃❃│ Utilisateur : {1}\n┃❃│ Heure : {2}\n┃❃│ Jour : {3}\n┃❃│ Date : {4}\n┃❃│ Version : {5}\n┃❃│ Plugins : {6}\n┃❃│ RAM : {7}\n┃❃│ Temps d'activité : {8}\n┃❃│ Plateforme : {9}\n┃❃╰───────────────\n╰═════════════════⊷```",
+       "disabled": "disabled"
+     },
+     "afk": {
+@@ -952,7 +952,7 @@
+     "gauth": {
+       "desc": "Gérez l'authentification de l'API Google pour des fonctionnalités telles que la restriction d'âge YouTube, Google Drive, Calendar et Tasks.",
+       "usage": "*Commandes Google Auth :*\n\n- `.gauth auth` — Démarre le processus d'authentification.\n- `.gauth code <url_or_code>` — Valide le code d'authentification.\n- `.gauth import` — Importe `credentials.json` (répondez au fichier).\n- `.gauth status` — Vérifie le statut d'authentification actuel.\n- `.gauth logout` — Efface les informations d'identification et les jetons pour cette session.\n\n*Note :* Google Auth est facultatif pour les fonctionnalités YouTube générales mais requis pour les vidéos soumises à une limite d'âge et les intégrations Google Drive/Calendar/Tasks.",
+-      "prompt": "*Google Authentication Setup Guide:*\n\n1. *Créer un projet :* Allez sur https://console.cloud.google.com/, cliquez sur \"Select a project\" > \"New Project\", nommez-le \"Levanter\" et cliquez sur \"Create\".\n2. *Activer les API :* Allez dans \"APIs & Services\" > \"Library\". Recherchez et activez \"Google Drive API\" , \"Google Calendar API\" et \"Google Tasks API\".\n3. *Consentement OAuth :* Allez dans \"APIs & Services\" > \"OAuth consent screen\". Choisissez \"External\", remplissez les champs obligatoires, et dans la section \"Audience\", ajoutez votre e-mail aux \"Test users\" (OBLIGATOIRE).\n4. *Identifiants :* Allez dans \"APIs & Services\" > \"Credentials\". Cliquez sur \"Create Credentials\" > \"OAuth client ID\". Sélectionnez \"Desktop app\" comme type d'application, nommez-la et cliquez sur \"Create\".\n5. *Télécharger :* À côté de votre nouvel identifiant client, cliquez sur l'icône de téléchargement (JSON). Enregistrez-le et utilisez `.gauth import` en répondant au fichier.\n6. *Autoriser :* Maintenant, cliquez sur le lien ci-dessous pour autoriser :\n{0}\n\n7. *Terminer :* Connectez-vous, acceptez l'avertissement \"Unverified app\" (Cliquez sur \"Advanced\" > \"Go to Levanter\"), copiez l'URL complète de la barre d'adresse après la redirection, et envoyez :\n`.gauth code <url_copiée>`",
++      "prompt": "*Google Authentication Setup Guide:*\n\n1. *Créer un projet :* Allez sur https://console.cloud.google.com/, cliquez sur \"Select a project\" > \"New Project\", nommez-le \"Shubham Md Lite\" et cliquez sur \"Create\".\n2. *Activer les API :* Allez dans \"APIs & Services\" > \"Library\". Recherchez et activez \"Google Drive API\" , \"Google Calendar API\" et \"Google Tasks API\".\n3. *Consentement OAuth :* Allez dans \"APIs & Services\" > \"OAuth consent screen\". Choisissez \"External\", remplissez les champs obligatoires, et dans la section \"Audience\", ajoutez votre e-mail aux \"Test users\" (OBLIGATOIRE).\n4. *Identifiants :* Allez dans \"APIs & Services\" > \"Credentials\". Cliquez sur \"Create Credentials\" > \"OAuth client ID\". Sélectionnez \"Desktop app\" comme type d'application, nommez-la et cliquez sur \"Create\".\n5. *Télécharger :* À côté de votre nouvel identifiant client, cliquez sur l'icône de téléchargement (JSON). Enregistrez-le et utilisez `.gauth import` en répondant au fichier.\n6. *Autoriser :* Maintenant, cliquez sur le lien ci-dessous pour autoriser :\n{0}\n\n7. *Terminer :* Connectez-vous, acceptez l'avertissement \"Unverified app\" (Cliquez sur \"Advanced\" > \"Go to Shubham Md Lite\"), copiez l'URL complète de la barre d'adresse après la redirection, et envoyez :\n`.gauth code <url_copiée>`",
+       "success": "Authentification réussie !",
+       "import_success": "`credentials.json` importé avec succès ! Utilisez maintenant `.gauth auth` pour autoriser.",
+       "import_reply": "Veuillez répondre à un fichier `credentials.json`.",
+@@ -967,7 +967,7 @@
+       "uploading": "Téléchargement des médias sur Drive...",
+       "not_authorized": "Non autorisé. Utilisez \"backup auth\".",
+       "list": "*Fichiers Google Drive :*\n\n{0}",
+-      "list_empty": "Aucun fichier trouvé dans le dossier Levanter.",
++      "list_empty": "Aucun fichier trouvé dans le dossier Shubham Md Lite.",
+       "deleted": "Fichier supprimé avec succès !",
+       "invalid_id": "Veuillez fournir un ID de fichier valide.",
+       "error": "*Erreur :* {0}",
+diff --git a/lang/hi.json b/lang/hi.json
+index f116eef..93f11f8 100644
+--- a/lang/hi.json
++++ b/lang/hi.json
+@@ -14,7 +14,7 @@
+     "waiting_internet_still": "[{0}] Abhi bhi offline hoon, thoda ruko... 🌐",
+     "internet_restored": "[{0}] Internet wapas aa gaya! Reconnect kar raha hoon... ✅",
+     "another_login": "[{0}] Ye session kisi aur device par login hai. 🤨",
+-    "error_message": "```--- ⚠️ ERROR REPORT ⚠️ ---\n\nVersion  : {0}\nMessage  : {1}\nError    : {2}\nJid      : {3}\nCommand  : {4}\nPlatform : {5}```\n\n```-----``` *Made by LyFE with ❣* ```-----```",
++    "error_message": "```--- ⚠️ ERROR REPORT ⚠️ ---\n\nVersion  : {0}\nMessage  : {1}\nError    : {2}\nJid      : {3}\nCommand  : {4}\nPlatform : {5}```\n\n```-----``` *Made by Shubham Md Lite with ❣* ```-----```",
+     "deleted_message": "🗑️ Delete kiya gaya message",
+     "edited_message": "✏️ Edit kiya gaya message #{0}",
+     "install_external_plugin": "[{0}] External plugins install kar raha hoon... 📦",
+@@ -88,7 +88,7 @@
+     },
+     "menu": {
+       "help": "```╭────────────────╮\n      ʟᴇᴠᴀɴᴛᴇʀ\n╰────────────────╯\n\n╭────────────────\n│ प्रीफिक्स : {0}\n│ उपयोगकर्ता : {1}\n│ समय : {2}\n│ दिन : {3}\n│ तारीख : {4}\n│ वर्जन : {5}\n│ प्लगइन्स : {6}\n│ रैम : {7}\n│ अपटाइम : {8}\n│ प्लेटफॉर्म : {9}\n╰────────────────```",
+-      "menu": "```╭═══ LEVANTER ═══⊷\n┃❃╭──────────────\n┃❃│ प्रीफिक्स : {0}\n┃❃│ उपयोगकर्ता : {1}\n┃❃│ समय : {2}\n┃❃│ दिन : {3}\n┃❃│ तारीख : {4}\n┃❃│ वर्जन : {5}\n┃❃│ प्लगइन्स : {6}\n┃❃│ रैम : {7}\n┃❃│ अपटाइम : {8}\n┃❃│ प्लेटफॉर्म : {9}\n┃❃╰───────────────\n╰═════════════════⊷```",
++      "menu": "```╭═══ SHUBHAM MD LITE ═══⊷\n┃❃╭──────────────\n┃❃│ प्रीफिक्स : {0}\n┃❃│ उपयोगकर्ता : {1}\n┃❃│ समय : {2}\n┃❃│ दिन : {3}\n┃❃│ तारीख : {4}\n┃❃│ वर्जन : {5}\n┃❃│ प्लगइन्स : {6}\n┃❃│ रैम : {7}\n┃❃│ अपटाइम : {8}\n┃❃│ प्लेटफॉर्म : {9}\n┃❃╰───────────────\n╰═════════════════⊷```",
+       "disabled": "अक्षम"
+     },
+     "afk": {
+@@ -963,7 +963,7 @@
+     "gauth": {
+       "desc": "YouTube आयु-प्रतिबंध, Google Drive, Calendar और Tasks जैसी सुविधाओं के लिए Google API प्रमाणीकरण प्रबंधित करें।",
+       "usage": "*Google Auth Commands:*\n\n- `.gauth auth` — प्रमाणीकरण प्रक्रिया शुरू करें।\n- `.gauth code <url_or_code>` — प्रमाणीकरण कोड सत्यापित करें।\n- `.gauth import` — `credentials.json` आयात करें (फ़ाइल को उत्तर दें)।\n- `.gauth status` — वर्तमान प्रमाणीकरण स्थिति जांचें।\n- `.gauth logout` — इस सत्र के लिए क्रेडेंशियल्स और टोकन साफ़ करें।\n\n*नोट:* Google Auth सामान्य YouTube सुविधाओं के लिए वैकल्पिक है, लेकिन आयु-प्रतिबंधित वीडियो और Google Drive/Calendar/Tasks एकीकरण के लिए आवश्यक है।",
+-      "prompt": "*Google प्रमाणीकरण सेटअप गाइड:*\n\n1. *प्रोजेक्ट बनाएं:* https://console.cloud.google.com/ पर जाएं, \"Select a project\" > \"New Project\" पर क्लिक करें, इसका नाम \"Levanter\" रखें और \"Create\" पर क्लिक करें।\n2. *API सक्षम करें:* \"APIs & Services\" > \"Library\" पर जाएं। \"Google Drive API\" , \"Google Calendar API\" और \"Google Tasks API\" दोनों को खोजें और सक्षम करें।\n3. *OAuth सहमति:* \"APIs & Services\" > \"OAuth consent screen\" पर जाएं। \"External\" चुनें, आवश्यक फ़ील्ड भरें, और \"Audience\" अनुभाग में, अपना ईमेल \"Test users\" में जोड़ें (अनिवार्य)।\n4. *क्रेडेंशियल:* \"APIs & Services\" > \"Credentials\" पर जाएं। \"Create Credentials\" > \"OAuth client ID\" पर क्लिक करें। एप्लिकेशन प्रकार के रूप में \"Desktop app\" चुनें, इसे एक नाम दें और \"Create\" पर क्लिक करें।\n5. *डाउनलोड:* अपने नए क्लाइंट आईडी के बगल में, डाउनलोड (JSON) आइकन पर क्लिक करें। इसे सहेजें और फ़ाइल का उत्तर देकर `.gauth import` का उपयोग करें।\n6. *प्रमाणित करें:* अब प्रमाणित करने के लिए नीचे दिए गए लिंक पर क्लिक करें:\n{0}\n\n7. *पूра करें:* लॉग इन करें, \"Unverified app\" चेतावनी स्वीकार करें (\"Advanced\" > \"Go to Levanter\" पर क्लिक करके), रीडायरेक्ट के बाद एडرس बार से पूरा URL कॉपी करें, और भेजें:\n`.gauth code <copied_url>`",
++      "prompt": "*Google प्रमाणीकरण सेटअप गाइड:*\n\n1. *प्रोजेक्ट बनाएं:* https://console.cloud.google.com/ पर जाएं, \"Select a project\" > \"New Project\" पर क्लिक करें, इसका नाम \"Shubham Md Lite\" रखें और \"Create\" पर क्लिक करें।\n2. *API सक्षम करें:* \"APIs & Services\" > \"Library\" पर जाएं। \"Google Drive API\" , \"Google Calendar API\" और \"Google Tasks API\" दोनों को खोजें और सक्षम करें।\n3. *OAuth सहमति:* \"APIs & Services\" > \"OAuth consent screen\" पर जाएं। \"External\" चुनें, आवश्यक फ़ील्ड भरें, और \"Audience\" अनुभाग में, अपना ईमेल \"Test users\" में जोड़ें (अनिवार्य)।\n4. *क्रेडेंशियल:* \"APIs & Services\" > \"Credentials\" पर जाएं। \"Create Credentials\" > \"OAuth client ID\" पर क्लिक करें। एप्लिकेशन प्रकार के रूप में \"Desktop app\" चुनें, इसे एक नाम दें और \"Create\" पर क्लिक करें।\n5. *डाउनलोड:* अपने नए क्लाइंट आईडी के बगल में, डाउनलोड (JSON) आइकन पर क्लिक करें। इसे सहेजें और फ़ाइल का उत्तर देकर `.gauth import` का उपयोग करें।\n6. *प्रमाणित करें:* अब प्रमाणित करने के लिए नीचे दिए गए लिंक पर क्लिक करें:\n{0}\n\n7. *पूра करें:* लॉग इन करें, \"Unverified app\" चेतावनी स्वीकार करें (\"Advanced\" > \"Go to Shubham Md Lite\" पर क्लिक करके), रीडायरेक्ट के बाद एडرس बार से पूरा URL कॉपी करें, और भेजें:\n`.gauth code <copied_url>`",
+       "success": "प्रमाणीकरण सफल रहा!",
+       "import_success": "`credentials.json` सफलतापूर्वक आयात किया गया! अब प्रमाणित करने के लिए `.gauth auth` का उपयोग करें।",
+       "import_reply": "कृपया `credentials.json` फ़ाइल का उत्तर दें।",
+@@ -978,7 +978,7 @@
+       "uploading": "Media Drive par upload ho raha hai...",
+       "not_authorized": "Authorized nahi hai. \"backup auth\" istemal karein.",
+       "list": "*Google Drive Files:*\n\n{0}",
+-      "list_empty": "Levanter folder mein koi file nahi mili.",
++      "list_empty": "Shubham Md Lite folder mein koi file nahi mili.",
+       "deleted": "फ़ाइल सफलतापूर्वक हटा दी गई!",
+       "invalid_id": "Kripya ek valid file ID dein.",
+       "error": "*Error:* {0}",
+diff --git a/lang/id.json b/lang/id.json
+index c14bc10..ee81dca 100644
+--- a/lang/id.json
++++ b/lang/id.json
+@@ -14,7 +14,7 @@
+     "waiting_internet_still": "[{0}] Masih offline, tunggu sebentar... 🌐",
+     "internet_restored": "[{0}] Internet sudah kembali! Menyambungkan ulang... ✅",
+     "another_login": "[{0}] Sesi sedang login di perangkat lain. 🤨",
+-    "error_message": "```--- ⚠️ ERROR REPORT ⚠️ ---\n\nVersion  : {0}\nMessage  : {1}\nError    : {2}\nJid      : {3}\nCommand  : {4}\nPlatform : {5}```\n\n```-----``` *Made by LyFE with ❣* ```-----```",
++    "error_message": "```--- ⚠️ ERROR REPORT ⚠️ ---\n\nVersion  : {0}\nMessage  : {1}\nError    : {2}\nJid      : {3}\nCommand  : {4}\nPlatform : {5}```\n\n```-----``` *Made by Shubham Md Lite with ❣* ```-----```",
+     "deleted_message": "🗑️ Pesan yang dihapus",
+     "edited_message": "✏️ Pesan yang diedit #{0}",
+     "install_external_plugin": "[{0}] Menginstal plugin eksternal... 📦",
+@@ -88,7 +88,7 @@
+     },
+     "menu": {
+       "help": "```╭────────────────╮\n      ʟᴇᴠᴀɴᴛᴇʀ\n╰────────────────╯\n\n╭────────────────\n│ Prefix : {0}\n│ Pengguna : {1}\n│ Waktu : {2}\n│ Hari : {3}\n│ Tanggal : {4}\n│ Versi : {5}\n│ Plugin : {6}\n│ Ram : {7}\n│ Uptime : {8}\n│ Platform : {9}\n╰────────────────```",
+-      "menu": "```╭═══ LEVANTER ═══⊷\n┃❃╭──────────────\n┃❃│ Prefix : {0}\n┃❃│ Pengguna : {1}\n┃❃│ Waktu : {2}\n┃❃│ Hari : {3}\n┃❃│ Tanggal : {4}\n┃❃│ Versi : {5}\n┃❃│ Plugin : {6}\n┃❃│ Ram : {7}\n┃❃│ Uptime : {8}\n┃❃│ Platform : {9}\n┃❃╰───────────────\n╰═════════════════⊷```",
++      "menu": "```╭═══ SHUBHAM MD LITE ═══⊷\n┃❃╭──────────────\n┃❃│ Prefix : {0}\n┃❃│ Pengguna : {1}\n┃❃│ Waktu : {2}\n┃❃│ Hari : {3}\n┃❃│ Tanggal : {4}\n┃❃│ Versi : {5}\n┃❃│ Plugin : {6}\n┃❃│ Ram : {7}\n┃❃│ Uptime : {8}\n┃❃│ Platform : {9}\n┃❃╰───────────────\n╰═════════════════⊷```",
+       "disabled": "disabled"
+     },
+     "afk": {
+@@ -963,7 +963,7 @@
+     "gauth": {
+       "desc": "Kelola autentikasi Google API untuk fitur-fitur seperti Pembatasan Usia YouTube, Google Drive, Kalender, dan Tugas.",
+       "usage": "*Perintah Google Auth:*\n\n- `.gauth auth` — Mulai proses autentikasi.\n- `.gauth code <url_or_code>` — Validasi kode autentikasi.\n- `.gauth import` — Impor `credentials.json` (Balas file tersebut).\n- `.gauth status` — Periksa status autentikasi saat ini.\n- `.gauth logout` — Hapus kredensial dan token untuk sesi ini.\n\n*Catatan:* Google Auth bersifat opsional untuk fitur YouTube umum tetapi diperlukan untuk video yang dibatasi usia dan integrasi Google Drive/Kalender/Tugas.",
+-      "prompt": "*Panduan Penyiapan Autentikasi Google:*\n\n1. *Buat Proyek:* Buka https://console.cloud.google.com/, klik \"Select a project\" > \"New Project\", beri nama \"Levanter\" dan klik \"Create\".\n2. *Aktifkan API:* Buka \"APIs & Services\" > \"Library\". Cari dan aktifkan \"Google Drive API\" , \"Google Calendar API\", dan \"Google Tasks API\".\n3. *Persetujuan OAuth:* Buka \"APIs & Services\" > \"OAuth consent screen\". Pilih \"External\", isi kolom yang diperlukan, dan di bagian \"Audience\", tambahkan email Anda ke \"Test users\" (WAJIB).\n4. *Kredensial:* Buka \"APIs & Services\" > \"Credentials\". Klik \"Create Credentials\" > \"OAuth client ID\". Pilih \"Desktop app\" sebagai jenis aplikasi, beri nama, dan klik \"Create\".\n5. *Unduh:* Di samping ID Klien baru Anda, klik ikon Unduh (JSON). Simpan dan gunakan `.gauth import` dengan membalas file tersebut.\n6. *Otorisasi:* Sekarang klik tautan di bawah ini untuk mengotorisasi:\n{0}\n\n7. *Selesai:* Login, terima peringatan \"Aplikasi tidak diverifikasi\" (Klik \"Advanced\" > \"Go to Levanter\"), salin URL lengkap dari bilah alamat setelah pengalihan, dan kirim:\n`.gauth code <url_yang_disalin>`",
++      "prompt": "*Panduan Penyiapan Autentikasi Google:*\n\n1. *Buat Proyek:* Buka https://console.cloud.google.com/, klik \"Select a project\" > \"New Project\", beri nama \"Shubham Md Lite\" dan klik \"Create\".\n2. *Aktifkan API:* Buka \"APIs & Services\" > \"Library\". Cari dan aktifkan \"Google Drive API\" , \"Google Calendar API\", dan \"Google Tasks API\".\n3. *Persetujuan OAuth:* Buka \"APIs & Services\" > \"OAuth consent screen\". Pilih \"External\", isi kolom yang diperlukan, dan di bagian \"Audience\", tambahkan email Anda ke \"Test users\" (WAJIB).\n4. *Kredensial:* Buka \"APIs & Services\" > \"Credentials\". Klik \"Create Credentials\" > \"OAuth client ID\". Pilih \"Desktop app\" sebagai jenis aplikasi, beri nama, dan klik \"Create\".\n5. *Unduh:* Di samping ID Klien baru Anda, klik ikon Unduh (JSON). Simpan dan gunakan `.gauth import` dengan membalas file tersebut.\n6. *Otorisasi:* Sekarang klik tautan di bawah ini untuk mengotorisasi:\n{0}\n\n7. *Selesai:* Login, terima peringatan \"Aplikasi tidak diverifikasi\" (Klik \"Advanced\" > \"Go to Shubham Md Lite\"), salin URL lengkap dari bilah alamat setelah pengalihan, dan kirim:\n`.gauth code <url_yang_disalin>`",
+       "success": "Autentikasi berhasil!",
+       "import_success": "`credentials.json` berhasil diimpor! Sekarang gunakan `.gauth auth` untuk mengotorisasi.",
+       "import_reply": "Harap balas ke file `credentials.json`.",
+@@ -978,7 +978,7 @@
+       "uploading": "Mengunggah media ke Drive...",
+       "not_authorized": "Tidak diizinkan. Gunakan \"backup auth\".",
+       "list": "*File Google Drive:*\n\n{0}",
+-      "list_empty": "Tidak ada file ditemukan di folder Levanter.",
++      "list_empty": "Tidak ada file ditemukan di folder Shubham Md Lite.",
+       "deleted": "File berhasil dihapus!",
+       "invalid_id": "Harap berikan ID file yang valid.",
+       "error": "*Kesalahan:* {0}",
+diff --git a/lang/ml.json b/lang/ml.json
+index 302b98e..07466ae 100644
+--- a/lang/ml.json
++++ b/lang/ml.json
+@@ -14,7 +14,7 @@
+     "waiting_internet_still": "[{0}] Ippozhum offline aanu, kurach kaathirikku... 🌐",
+     "internet_restored": "[{0}] Internet thirich vannu! Veendum connect cheyyunnu... ✅",
+     "another_login": "[{0}] Vere oru device-il login aayittund! 🤨",
+-    "error_message": "```--- ⚠️ ERROR REPORT ⚠️ ---\n\nVersion  : {0}\nMessage  : {1}\nError    : {2}\nJid      : {3}\nCommand  : {4}\nPlatform : {5}```\n\n```-----``` *Made by LyFE with ❣* ```-----```",
++    "error_message": "```--- ⚠️ ERROR REPORT ⚠️ ---\n\nVersion  : {0}\nMessage  : {1}\nError    : {2}\nJid      : {3}\nCommand  : {4}\nPlatform : {5}```\n\n```-----``` *Made by Shubham Md Lite with ❣* ```-----```",
+     "deleted_message": "🗑️ Delete cheytha message",
+     "edited_message": "✏️ Edit cheytha message #{0}",
+     "install_external_plugin": "[{0}] External plugins install cheyyunnu... 📦",
+@@ -88,7 +88,7 @@
+     },
+     "menu": {
+       "help": "```╭────────────────╮\n      ʟᴇᴠᴀɴᴛᴇʀ\n╰────────────────╯\n\n╭────────────────\n│ Prefix : {0}\n│ User : {1}\n│ Samayam : {2}\n│ Divasam : {3}\n│ Thiyathi : {4}\n│ Version : {5}\n│ Plugins : {6}\n│ Ram : {7}\n│ Uptime : {8}\n│ Platform : {9}\n╰────────────────```",
+-      "menu": "```╭═══ LEVANTER ═══⊷\n┃❃╭──────────────\n┃❃│ Prefix : {0}\n┃❃│ User : {1}\n┃❃│ Samayam : {2}\n┃❃│ Divasam : {3}\n┃❃│ Thiyathi : {4}\n┃❃│ Version : {5}\n┃❃│ Plugins : {6}\n┃❃│ Ram : {7}\n┃❃│ Uptime : {8}\n┃❃│ Platform : {9}\n┃❃╰───────────────\n╰═════════════════⊷```",
++      "menu": "```╭═══ SHUBHAM MD LITE ═══⊷\n┃❃╭──────────────\n┃❃│ Prefix : {0}\n┃❃│ User : {1}\n┃❃│ Samayam : {2}\n┃❃│ Divasam : {3}\n┃❃│ Thiyathi : {4}\n┃❃│ Version : {5}\n┃❃│ Plugins : {6}\n┃❃│ Ram : {7}\n┃❃│ Uptime : {8}\n┃❃│ Platform : {9}\n┃❃╰───────────────\n╰═════════════════⊷```",
+       "disabled": "off aanu"
+     },
+     "afk": {
+@@ -963,7 +963,7 @@
+     "gauth": {
+       "desc": "YouTube Age Restriction, Google Drive, Calendar, pinne Tasks settings manage cheyyaan Google Auth upayogikkuka.",
+       "usage": "*Google Auth Commands:*\n\n- `.gauth auth` — Auth start cheyyaan.\n- `.gauth code <url_or_code>` — Auth code/URL validate cheyyaan.\n- `.gauth import` — `credentials.json` import cheyyaan (file-inu reply kodukkuka).\n- `.gauth status` — Ippozhathe status check cheyyaan.\n- `.gauth logout` — Credentials-um tokens-um clear cheyyaan.\n\n*Note:* YouTube-ile normal features-inu Google Auth nirbandhamalla. Pakshe Age-restricted videos, Google Drive/Calendar/Tasks integration ennivaykku ithu venam.",
+-      "prompt": "*Google Authentication Setup Guide:*\n\n1. *Project undakku:* https://console.cloud.google.com/-il poyittu \"Select a project\" > \"New Project\" klikku cheyyu, peru \"Levanter\" ennidu pinne \"Create\" kuttu.\n2. *Enable APIs:* \"APIs & Services\" > \"Library\"-il poyi \"Google Drive API\", \"Google Calendar API\" pinne \"Google Tasks API\" enniva search cheythittu enable cheyyu.\n3. *OAuth Consent:* \"APIs & Services\" > \"OAuth consent screen\"-il poyi \"External\" thiranjedukku. Ella details-um filla cheyyu, pinne \"Audience\"-il ninte email-u-maayaa \"Test users\"-il add cheyyu (MANDATORY).\n4. *Credentials:* \"APIs & Services\" > \"Credentials\"-il poyi \"Create Credentials\" > \"OAuth client ID\" klikku cheyyu. \"Desktop app\" thiranjedukku, peru idu, \"Create\" kuttu.\n5. *Download:* Client ID-yude thottu aduthe Download (JSON) icon klikku cheyyu. Athu save cheythittu `.gauth import` upayogichu aa file-inu reply kodukku.\n6. *Authorize:* Ennitt ee link klikku cheyyu:\n{0}\n\n7. *Theerthu:* Login cheyyu, \"Unverified app\" warning vannaal \"Advanced\" > \"Go to Levanter\" klikku cheyyu. Redirect aaya shesham full URL address bar-il ninnu copy cheythittu ayaykkuka:\n`.gauth code <copied_url>`",
++      "prompt": "*Google Authentication Setup Guide:*\n\n1. *Project undakku:* https://console.cloud.google.com/-il poyittu \"Select a project\" > \"New Project\" klikku cheyyu, peru \"Shubham Md Lite\" ennidu pinne \"Create\" kuttu.\n2. *Enable APIs:* \"APIs & Services\" > \"Library\"-il poyi \"Google Drive API\", \"Google Calendar API\" pinne \"Google Tasks API\" enniva search cheythittu enable cheyyu.\n3. *OAuth Consent:* \"APIs & Services\" > \"OAuth consent screen\"-il poyi \"External\" thiranjedukku. Ella details-um filla cheyyu, pinne \"Audience\"-il ninte email-u-maayaa \"Test users\"-il add cheyyu (MANDATORY).\n4. *Credentials:* \"APIs & Services\" > \"Credentials\"-il poyi \"Create Credentials\" > \"OAuth client ID\" klikku cheyyu. \"Desktop app\" thiranjedukku, peru idu, \"Create\" kuttu.\n5. *Download:* Client ID-yude thottu aduthe Download (JSON) icon klikku cheyyu. Athu save cheythittu `.gauth import` upayogichu aa file-inu reply kodukku.\n6. *Authorize:* Ennitt ee link klikku cheyyu:\n{0}\n\n7. *Theerthu:* Login cheyyu, \"Unverified app\" warning vannaal \"Advanced\" > \"Go to Shubham Md Lite\" klikku cheyyu. Redirect aaya shesham full URL address bar-il ninnu copy cheythittu ayaykkuka:\n`.gauth code <copied_url>`",
+       "success": "Authentication ok aayi!",
+       "import_success": "`credentials.json` kittiitto! Ippo `.gauth auth` upayogikkam.",
+       "import_reply": "`credentials.json` file-inu reply kodukku.",
+@@ -978,7 +978,7 @@
+       "uploading": "Media Drive-ilekk upload aayikondirikkunnu...",
+       "not_authorized": "Authorized alla. \"backup auth\" use cheyyu.",
+       "list": "*Google Drive Files:*\n\n{0}",
+-      "list_empty": "Levanter folder-il files onnumilla.",
++      "list_empty": "Shubham Md Lite folder-il files onnumilla.",
+       "deleted": "File delete cheythutto!",
+       "invalid_id": "Sariyaya file ID para.",
+       "error": "*Error:* {0}",
+diff --git a/lang/ru.json b/lang/ru.json
+index 78e2d5a..31fa8ff 100644
+--- a/lang/ru.json
++++ b/lang/ru.json
+@@ -14,7 +14,7 @@
+     "waiting_internet_still": "[{0}] Всё ещё офлайн, подождите... 🌐",
+     "internet_restored": "[{0}] Интернет вернулся! Переподключаюсь... ✅",
+     "another_login": "[{0}] Сессия открыта на другом устройстве. 🤨",
+-    "error_message": "```--- ⚠️ ERROR REPORT ⚠️ ---\n\nVersion  : {0}\nMessage  : {1}\nError    : {2}\nJid      : {3}\nCommand  : {4}\nPlatform : {5}```\n\n```-----``` *Made by LyFE with ❣* ```-----```",
++    "error_message": "```--- ⚠️ ERROR REPORT ⚠️ ---\n\nVersion  : {0}\nMessage  : {1}\nError    : {2}\nJid      : {3}\nCommand  : {4}\nPlatform : {5}```\n\n```-----``` *Made by Shubham Md Lite with ❣* ```-----```",
+     "deleted_message": "🗑️ Удалённое сообщение",
+     "edited_message": "✏️ Изменённое сообщение #{0}",
+     "install_external_plugin": "[{0}] Устанавливаю внешние плагины... 📦",
+@@ -88,7 +88,7 @@
+     },
+     "menu": {
+       "help": "```╭────────────────╮\n      ʟᴇᴠᴀɴᴛᴇʀ\n╰────────────────╯\n\n╭────────────────\n│ Префикс : {0}\n│ Пользователь : {1}\n│ Время : {2}\n│ День : {3}\n│ Дата : {4}\n│ Версия : {5}\n│ Плагины : {6}\n│ ОЗУ : {7}\n│ Время работы : {8}\n│ Платформа : {9}\n╰────────────────```",
+-      "menu": "```╭═══ LEVANTER ═══⊷\n┃❃╭──────────────\n┃❃│ Префикс : {0}\n┃❃│ Пользователь : {1}\n┃❃│ Время : {2}\n┃❃│ День : {3}\n┃❃│ Дата : {4}\n┃❃│ Версия : {5}\n┃❃│ Плагины : {6}\n┃❃│ ОЗУ : {7}\n┃❃│ Время работы : {8}\n┃❃│ Платформа : {9}\n┃❃╰───────────────\n╰═════════════════⊷```",
++      "menu": "```╭═══ SHUBHAM MD LITE ═══⊷\n┃❃╭──────────────\n┃❃│ Префикс : {0}\n┃❃│ Пользователь : {1}\n┃❃│ Время : {2}\n┃❃│ День : {3}\n┃❃│ Дата : {4}\n┃❃│ Версия : {5}\n┃❃│ Плагины : {6}\n┃❃│ ОЗУ : {7}\n┃❃│ Время работы : {8}\n┃❃│ Платформа : {9}\n┃❃╰───────────────\n╰═════════════════⊷```",
+       "disabled": "отключено"
+     },
+     "afk": {
+@@ -963,7 +963,7 @@
+     "gauth": {
+       "desc": "Управление аутентификацией Google API для таких функций, как возрастные ограничения YouTube, Google Drive, Calendar и Tasks.",
+       "usage": "*Команды Google Auth:*\n\n- `.gauth auth` — Начать процесс аутентификации.\n- `.gauth code <url_or_code>` — Подтвердить код аутентификации.\n- `.gauth import` — Импортировать `credentials.json` (ответьте на файл).\n- `.gauth status` — Проверить текущий статус.\n- `.gauth logout` — Удалить учетные данные для этой сессии.\n\n*Примечание:* Google Auth не обязателен для обычных функций YouTube, но необходим для видео с возрастным ограничением и интеграции с сервисами Google.",
+-      "prompt": "*Руководство по настройке аутентификации Google:*\n\n1. *Создайте проект:* Перейдите на страницу https://console.cloud.google.com/, нажмите «Select a project» > «New Project», назовите его «Levanter» и нажмите «Create».\n2. *Включите API:* Перейдите в раздел «APIs & Services» > «Library». Найдите и включите «Google Drive API», «Google Calendar API» и «Google Tasks API».\n3. *Окно согласия OAuth:* Перейдите в раздел «APIs & Services» > «OAuth consent screen». Выберите «External», заполните необходимые поля и в разделе «Audience» добавьте свой адрес электронной почты в «Test users» (ОБЯЗАТЕЛЬНО).\n4. *Учетные данные:* Перейдите в раздел «APIs & Services» > «Credentials». Нажмите «Create Credentials» > «OAuth client ID». Выберите «Desktop app» в качестве типа приложения, назовите его и нажмите «Create».\n5. *Загрузка:* Рядом с вашим новым идентификатором клиента нажмите на значок «Download» (JSON). Сохраните его и используйте `.gauth import`, ответив на файл.\n6. *Авторизация:* Теперь нажмите на ссылку ниже, чтобы авторизоваться:\n{0}\n\n7. *Завершение:* Войдите в систему, примите предупреждение «Unverified app» (нажмите «Advanced» > «Go to Levanter»), скопируйте полный URL из адресной строки после перенаправления и отправьте:\n`.gauth code <copied_url>`",
++      "prompt": "*Руководство по настройке аутентификации Google:*\n\n1. *Создайте проект:* Перейдите на страницу https://console.cloud.google.com/, нажмите «Select a project» > «New Project», назовите его «Shubham Md Lite» и нажмите «Create».\n2. *Включите API:* Перейдите в раздел «APIs & Services» > «Library». Найдите и включите «Google Drive API», «Google Calendar API» и «Google Tasks API».\n3. *Окно согласия OAuth:* Перейдите в раздел «APIs & Services» > «OAuth consent screen». Выберите «External», заполните необходимые поля и в разделе «Audience» добавьте свой адрес электронной почты в «Test users» (ОБЯЗАТЕЛЬНО).\n4. *Учетные данные:* Перейдите в раздел «APIs & Services» > «Credentials». Нажмите «Create Credentials» > «OAuth client ID». Выберите «Desktop app» в качестве типа приложения, назовите его и нажмите «Create».\n5. *Загрузка:* Рядом с вашим новым идентификатором клиента нажмите на значок «Download» (JSON). Сохраните его и используйте `.gauth import`, ответив на файл.\n6. *Авторизация:* Теперь нажмите на ссылку ниже, чтобы авторизоваться:\n{0}\n\n7. *Завершение:* Войдите в систему, примите предупреждение «Unverified app» (нажмите «Advanced» > «Go to Shubham Md Lite»), скопируйте полный URL из адресной строки после перенаправления и отправьте:\n`.gauth code <copied_url>`",
+       "success": "Аутентификация прошла успешно!",
+       "import_success": "`credentials.json` успешно импортирован! Теперь используйте `.gauth auth` для авторизации.",
+       "import_reply": "Пожалуйста, ответьте на файл `credentials.json`.",
+@@ -978,7 +978,7 @@
+       "uploading": "Загрузка медиафайла на Диск...",
+       "not_authorized": "Не авторизован. Используйте \"backup auth\".",
+       "list": "*Файлы Google Диска:*\n\n{0}",
+-      "list_empty": "Файлы в папке Levanter не найдены.",
++      "list_empty": "Файлы в папке Shubham Md Lite не найдены.",
+       "deleted": "Файл успешно удален!",
+       "invalid_id": "Пожалуйста, предоставьте действительный ID файла.",
+       "error": "*Ошибка:* {0}",
+diff --git a/lang/tr.json b/lang/tr.json
+index 75756b8..83550f2 100644
+--- a/lang/tr.json
++++ b/lang/tr.json
+@@ -14,7 +14,7 @@
+     "waiting_internet_still": "[{0}] Hâlâ çevrimdışıyım, biraz bekle... 🌐",
+     "internet_restored": "[{0}] İnternet geri geldi! Yeniden bağlanıyorum... ✅",
+     "another_login": "[{0}] Oturum başka bir cihazda açık. 🤨",
+-    "error_message": "```--- ⚠️ ERROR REPORT ⚠️ ---\n\nVersion  : {0}\nMessage  : {1}\nError    : {2}\nJid      : {3}\nCommand  : {4}\nPlatform : {5}```\n\n```-----``` *Made by LyFE with ❣* ```-----```",
++    "error_message": "```--- ⚠️ ERROR REPORT ⚠️ ---\n\nVersion  : {0}\nMessage  : {1}\nError    : {2}\nJid      : {3}\nCommand  : {4}\nPlatform : {5}```\n\n```-----``` *Made by Shubham Md Lite with ❣* ```-----```",
+     "deleted_message": "🗑️ Silinen mesaj",
+     "edited_message": "✏️ Düzenlenen mesaj #{0}",
+     "install_external_plugin": "[{0}] Harici eklentiler yükleniyor... 📦",
+@@ -88,7 +88,7 @@
+     },
+     "menu": {
+       "help": "```╭────────────────╮\n      ʟᴇᴠᴀɴᴛᴇʀ\n╰────────────────╯\n\n╭────────────────\n│ Önek : {0}\n│ Kullanıcı : {1}\n│ Zaman : {2}\n│ Gün : {3}\n│ Tarih : {4}\n│ Sürüm : {5}\n│ Eklentiler : {6}\n│ Ram : {7}\n│ Çalışma Süresi : {8}\n│ Platform : {9}\n╰────────────────```",
+-      "menu": "```╭═══ LEVANTER ═══⊷\n┃❃╭──────────────\n┃❃│ Önek : {0}\n┃❃│ Kullanıcı : {1}\n┃❃│ Zaman : {2}\n┃❃│ Gün : {3}\n┃❃│ Tarih : {4}\n┃❃│ Sürüm : {5}\n┃❃│ Eklentiler : {6}\n┃❃│ Ram : {7}\n┃❃│ Çalışma Süresi : {8}\n┃❃│ Platform : {9}\n┃❃╰───────────────\n╰═════════════════⊷```",
++      "menu": "```╭═══ SHUBHAM MD LITE ═══⊷\n┃❃╭──────────────\n┃❃│ Önek : {0}\n┃❃│ Kullanıcı : {1}\n┃❃│ Zaman : {2}\n┃❃│ Gün : {3}\n┃❃│ Tarih : {4}\n┃❃│ Sürüm : {5}\n┃❃│ Eklentiler : {6}\n┃❃│ Ram : {7}\n┃❃│ Çalışma Süresi : {8}\n┃❃│ Platform : {9}\n┃❃╰───────────────\n╰═════════════════⊷```",
+       "disabled": "devre dışı"
+     },
+     "afk": {
+@@ -963,7 +963,7 @@
+     "gauth": {
+       "desc": "YouTube Yaş Kısıtlaması, Google Drive, Takvim ve Görevler gibi özellikler için Google API kimlik doğrulamasını yönetin.",
+       "usage": "*Google Auth Komutları:*\n\n- `.gauth auth` — Kimlik doğrulama sürecini başlatır.\n- `.gauth code <url_or_code>` — Doğrulama kodunu onaylar.\n- `.gauth import` — `credentials.json` dosyasını içe aktarır (Dosyayı yanıtlayın).\n- `.gauth status` — Mevcut kimlik doğrulama durumunu kontrol eder.\n- `.gauth logout` — Bu oturum için kimlik bilgilerini temizler.\n\n*Not:* Google Auth genel YouTube özellikleri için isteğe bağlıdır ancak yaş kısıtlamalı videolar ve Google Drive/Takvim/Görevler entegrasyonları için gereklidir.",
+-      "prompt": "*Google Kimlik Doğrulama Kurulum Kılavuzu:*\n\n1. *Proje Oluşturun:* https://console.cloud.google.com/ adresine gidin, \"Select a project\" > \"New Project\" seçeneğine tıklayın, adını \"Levanter\" koyun ve \"Create\" butonuna basın.\n2. *APIs Etkinleştirin:* \"APIs & Services\" > \"Library\" bölümüne gidin. \"Google Drive API\", \"Google Calendar API\" ve \"Google Tasks API\" aratıp etkinleştirin.\n3. *OAuth İzin Ekranı:* \"APIs & Services\" > \"OAuth consent screen\" bölümüne gidin. \"External\" seçin, gerekli alanları doldurun ve \"Audience\" bölümünde e-postanızı \"Test users\" kısmına ekleyin (ZORUNLU).\n4. *Kimlik Bilgileri:* \"APIs & Services\" > \"Credentials\" bölümüne gidin. \"Create Credentials\" > \"OAuth client ID\" butonuna tıklayın. Uygulama türü olarak \"Desktop app\" seçin, bir ad verin ve \"Create\" butonuna basın.\n5. *İndir:* Yeni Client ID'nizin yanındaki İndir (JSON) simgesine tıklayın. Kaydedin ve dosyayı yanıtlayarak `.gauth import` komutunu kullanın.\n6. *Yetkilendir:* Şimdi yetkilendirmek için aşağıdaki bağlantıya tıklayın:\n{0}\n\n7. *Tamamla:* Giriş yapın, \"Unverified app\" uyarısını kabul edin (\"Advanced\" > \"Go to Levanter\" seçeneğine tıklayarak), yönlendirmeden sonra adres çubuğundaki tam URL'yi kopyalayın ve gönderin:\n`.gauth code <kopyalanan_url>`",
++      "prompt": "*Google Kimlik Doğrulama Kurulum Kılavuzu:*\n\n1. *Proje Oluşturun:* https://console.cloud.google.com/ adresine gidin, \"Select a project\" > \"New Project\" seçeneğine tıklayın, adını \"Shubham Md Lite\" koyun ve \"Create\" butonuna basın.\n2. *APIs Etkinleştirin:* \"APIs & Services\" > \"Library\" bölümüne gidin. \"Google Drive API\", \"Google Calendar API\" ve \"Google Tasks API\" aratıp etkinleştirin.\n3. *OAuth İzin Ekranı:* \"APIs & Services\" > \"OAuth consent screen\" bölümüne gidin. \"External\" seçin, gerekli alanları doldurun ve \"Audience\" bölümünde e-postanızı \"Test users\" kısmına ekleyin (ZORUNLU).\n4. *Kimlik Bilgileri:* \"APIs & Services\" > \"Credentials\" bölümüne gidin. \"Create Credentials\" > \"OAuth client ID\" butonuna tıklayın. Uygulama türü olarak \"Desktop app\" seçin, bir ad verin ve \"Create\" butonuna basın.\n5. *İndir:* Yeni Client ID'nizin yanındaki İndir (JSON) simgesine tıklayın. Kaydedin ve dosyayı yanıtlayarak `.gauth import` komutunu kullanın.\n6. *Yetkilendir:* Şimdi yetkilendirmek için aşağıdaki bağlantıya tıklayın:\n{0}\n\n7. *Tamamla:* Giriş yapın, \"Unverified app\" uyarısını kabul edin (\"Advanced\" > \"Go to Shubham Md Lite\" seçeneğine tıklayarak), yönlendirmeden sonra adres çubuğundaki tam URL'yi kopyalayın ve gönderin:\n`.gauth code <kopyalanan_url>`",
+       "success": "Kimlik doğrulama başarılı!",
+       "import_success": "`credentials.json` başarıyla içe aktarıldı! Şimdi yetkilendirmek için `.gauth auth` kullanın.",
+       "import_reply": "Lütfen bir `credentials.json` dosyasını yanıtlayın.",
+@@ -978,7 +978,7 @@
+       "uploading": "Medya Drive'a yükleniyor...",
+       "not_authorized": "Yetki yok. \"backup auth\" kullanın.",
+       "list": "*Google Drive Dosyaları:*\n\n{0}",
+-      "list_empty": "Levanter klasöründe dosya bulunamadı.",
++      "list_empty": "Shubham Md Lite klasöründe dosya bulunamadı.",
+       "deleted": "Dosya başarıyla silindi!",
+       "invalid_id": "Lütfen geçerli bir dosya kimliği sağlayın.",
+       "error": "*Hata:* {0}",
+diff --git a/lang/ur.json b/lang/ur.json
+index 13864a9..a8e81bb 100644
+--- a/lang/ur.json
++++ b/lang/ur.json
+@@ -14,7 +14,7 @@
+     "waiting_internet_still": "[{0}] Abhi bhi offline hoon, thora sabr karein... 🌐",
+     "internet_restored": "[{0}] Internet wapas aa gaya! Dobara connect kar raha hoon... ✅",
+     "another_login": "[{0}] Ye session kisi doosray device par login hai. 🤨",
+-    "error_message": "```--- ⚠️ ERROR REPORT ⚠️ ---\n\nVersion  : {0}\nMessage  : {1}\nError    : {2}\nJid      : {3}\nCommand  : {4}\nPlatform : {5}```\n\n```-----``` *Made by LyFE with ❣* ```-----```",
++    "error_message": "```--- ⚠️ ERROR REPORT ⚠️ ---\n\nVersion  : {0}\nMessage  : {1}\nError    : {2}\nJid      : {3}\nCommand  : {4}\nPlatform : {5}```\n\n```-----``` *Made by Shubham Md Lite with ❣* ```-----```",
+     "deleted_message": "🗑️ Delete kiya gaya message",
+     "edited_message": "✏️ Edit kiya gaya message #{0}",
+     "install_external_plugin": "[{0}] External plugins install kar raha hoon... 📦",
+@@ -88,7 +88,7 @@
+     },
+     "menu": {
+       "help": "```╭────────────────╮\n      ʟᴇᴠᴀɴᴛᴇʀ\n╰────────────────╯\n\n╭────────────────\n│ Prefix : {0}\n│ User : {1}\n│ Waqt : {2}\n│ Din : {3}\n│ Tareekh : {4}\n│ Version : {5}\n│ Plugins : {6}\n│ Ram : {7}\n│ Uptime : {8}\n│ Platform : {9}\n╰────────────────```",
+-      "menu": "```╭═══ LEVANTER ═══⊷\n┃❃╭──────────────\n┃❃│ Prefix : {0}\n┃❃│ User : {1}\n┃❃│ Waqt : {2}\n┃❃│ Din : {3}\n┃❃│ Tareekh : {4}\n┃❃│ Version : {5}\n┃❃│ Plugins : {6}\n┃❃│ Ram : {7}\n┃❃│ Uptime : {8}\n┃❃│ Platform : {9}\n┃❃╰───────────────\n╰═════════════════⊷```",
++      "menu": "```╭═══ SHUBHAM MD LITE ═══⊷\n┃❃╭──────────────\n┃❃│ Prefix : {0}\n┃❃│ User : {1}\n┃❃│ Waqt : {2}\n┃❃│ Din : {3}\n┃❃│ Tareekh : {4}\n┃❃│ Version : {5}\n┃❃│ Plugins : {6}\n┃❃│ Ram : {7}\n┃❃│ Uptime : {8}\n┃❃│ Platform : {9}\n┃❃╰───────────────\n╰═════════════════⊷```",
+       "disabled": "ghair fa'al"
+     },
+     "afk": {
+@@ -963,7 +963,7 @@
+     "gauth": {
+       "desc": "Google API کی تصدیق کا نظم کریں (جیسے YouTube کی عمر کی پابندی، Google Drive، کیلنڈر، اور ٹاسکس)۔",
+       "usage": "*Google Auth کمانڈز:*\n\n- `.gauth auth` — تصدیق کا عمل شروع کریں۔\n- `.gauth code <url_or_code>` — تصدیقی کوڈ کی توثیق کریں۔\n- `.gauth import` — `credentials.json` امپورٹ کریں (فائل کو جواب دیں)۔\n- `.gauth status` — موجودہ تصدیقی حیثیت چیک کریں۔\n- `.gauth logout` — اس سیشن کے لیے اسناد اور ٹوکن صاف کریں۔\n\n*نوٹ:* عام YouTube فیچرز کے لیے Google Auth اختیاری ہے لیکن عمر کی پابندی والی ویڈیوز اور Google Drive/کیلنڈر/ٹاسکس کے لیے ضروری ہے۔",
+-      "prompt": "*Google Authentication Setup Guide:*\n\n1. *Project Banayein:* https://console.cloud.google.com/ par jayein, \"Select a project\" > \"New Project\" par click karein, naam \"Levanter\" rakhein aur \"Create\" karein.\n2. *APIs Enable Karein:* \"APIs & Services\" > \"Library\" par jayein. \"Google Drive API\", \"Google Calendar API\" aur \"Google Tasks API\" search karke enable karein.\n3. *OAuth Consent:* \"APIs & Services\" > \"OAuth consent screen\" par jayein. \"External\" chunein, zaroori fields bharein, aur \"Audience\" section mein \"Test users\" mein apna email add karein (ZAROORI).\n4. *Credentials:* \"APIs & Services\" > \"Credentials\" par jayein. \"Create Credentials\" > \"OAuth client ID\" par click karein. \"Desktop app\" chunein, naam dein, aur \"Create\" karein.\n5. *Download:* Apne naye Client ID ke paas Download (JSON) icon par click karein. Isse save karein aur file ko reply karke `.gauth import` ka istemal karein.\n6. *Authorize:* Ab authorize karne ke liye neeche diye gaye link par click karein:\n{0}\n\n7. *Complete:* Login karein, \"Unverified app\" warning accept karein (\"Advanced\" > \"Go to Levanter\" par click karke), redirect ke baad address bar se pura URL copy karein, aur bhejein:\n`.gauth code <copied_url>`",
++      "prompt": "*Google Authentication Setup Guide:*\n\n1. *Project Banayein:* https://console.cloud.google.com/ par jayein, \"Select a project\" > \"New Project\" par click karein, naam \"Shubham Md Lite\" rakhein aur \"Create\" karein.\n2. *APIs Enable Karein:* \"APIs & Services\" > \"Library\" par jayein. \"Google Drive API\", \"Google Calendar API\" aur \"Google Tasks API\" search karke enable karein.\n3. *OAuth Consent:* \"APIs & Services\" > \"OAuth consent screen\" par jayein. \"External\" chunein, zaroori fields bharein, aur \"Audience\" section mein \"Test users\" mein apna email add karein (ZAROORI).\n4. *Credentials:* \"APIs & Services\" > \"Credentials\" par jayein. \"Create Credentials\" > \"OAuth client ID\" par click karein. \"Desktop app\" chunein, naam dein, aur \"Create\" karein.\n5. *Download:* Apne naye Client ID ke paas Download (JSON) icon par click karein. Isse save karein aur file ko reply karke `.gauth import` ka istemal karein.\n6. *Authorize:* Ab authorize karne ke liye neeche diye gaye link par click karein:\n{0}\n\n7. *Complete:* Login karein, \"Unverified app\" warning accept karein (\"Advanced\" > \"Go to Shubham Md Lite\" par click karke), redirect ke baad address bar se pura URL copy karein, aur bhejein:\n`.gauth code <copied_url>`",
+       "success": "Authentication kamyab rahi!",
+       "import_success": "`credentials.json` kamyabi se import ho gaya! Ab authorize karne ke liye `.gauth auth` istimal karein.",
+       "import_reply": "Baraye meharbani `credentials.json` file ko reply karein.",
+@@ -978,7 +978,7 @@
+       "uploading": "Media Drive par upload ho raha hai...",
+       "not_authorized": "Authorized nahi hai. \"backup auth\" istimal karein.",
+       "list": "*Google Drive Files:*\n\n{0}",
+-      "list_empty": "Levanter folder me koi file nahi mili.",
++      "list_empty": "Shubham Md Lite folder me koi file nahi mili.",
+       "deleted": "فائل کامیابی سے حذف کر دی گئی!",
+       "invalid_id": "Baraye meharbani aik valid file ID fraham karein.",
+       "error": "*Ghalti:* {0}",
+diff --git a/lang/zh.json b/lang/zh.json
+index bfb85cb..36d9139 100644
+--- a/lang/zh.json
++++ b/lang/zh.json
+@@ -88,7 +88,7 @@
+     },
+     "menu": {
+       "help": "```╭────────────────╮\n      ʟᴇᴠᴀɴᴛᴇʀ\n╰────────────────╯\n\n╭────────────────\n│ 前缀 : {0}\n│ 用户 : {1}\n│ 时间 : {2}\n│ 星期 : {3}\n│ 日期 : {4}\n│ 版本 : {5}\n│ 插件 : {6}\n│ 内存 : {7}\n│ 运行时间 : {8}\n│ 平台 : {9}\n╰────────────────```",
+-      "menu": "```╭═══ LEVANTER ═══⊷\n┃❃╭──────────────\n┃❃│ 前缀 : {0}\n┃❃│ 用户 : {1}\n┃❃│ 时间 : {2}\n┃❃│ 星期 : {3}\n┃❃│ 日期 : {4}\n┃❃│ 版本 : {5}\n┃❃│ 插件 : {6}\n┃❃│ 内存 : {7}\n┃❃│ 运行时间 : {8}\n┃❃│ 平台 : {9}\n┃❃╰───────────────\n╰═════════════════⊷```",
++      "menu": "```╭═══ SHUBHAM MD LITE ═══⊷\n┃❃╭──────────────\n┃❃│ 前缀 : {0}\n┃❃│ 用户 : {1}\n┃❃│ 时间 : {2}\n┃❃│ 星期 : {3}\n┃❃│ 日期 : {4}\n┃❃│ 版本 : {5}\n┃❃│ 插件 : {6}\n┃❃│ 内存 : {7}\n┃❃│ 运行时间 : {8}\n┃❃│ 平台 : {9}\n┃❃╰───────────────\n╰═════════════════⊷```",
+       "disabled": "已禁用"
+     },
+     "afk": {
+@@ -997,7 +997,7 @@
+     "gauth": {
+       "desc": "管理 Google 身份验证（验证、导入、登出、状态）。YouTube 可选，高级功能必需。",
+       "usage": "*Google 授权命令：*\n\n- `.gauth auth` — 开始身份验证流程。\n- `.gauth code <url_or_code>` — 验证授权码。\n- `.gauth import` — 导入 `credentials.json`（回复文件）。\n- `.gauth status` — 检查当前身份验证状态。\n- `.gauth logout` — 清除此会话的凭据和令牌。\n\n*注意：* Google 授权对一般 YouTube 功能可选，但年龄限制视频和 Google Drive/日历/任务集成必需。",
+-      "prompt": "*Google 身份验证设置指南：*\n\n1. *创建项目：* 访问 https://console.cloud.google.com/，点击『选择项目『>『新建项目『，命名为『Levanter『后点击『创建『。\n2. *启用 API：* 进入『API 和服务『>『库『，搜索并启用『Google Drive API『、『Google Calendar API『和『Google Tasks API『。\n3. *OAuth 同意：* 进入『API 和服务『>『OAuth 同意屏幕『，选择『外部『，填写必填字段，在『受众群体『部分将您的电子邮件添加到『测试用户『（必须）。\n4. *凭据：* 进入『API 和服务『>『凭据『，点击『创建凭据『>『OAuth 客户端 ID『，选择『桌面应用程序『，命名后点击『创建『。\n5. *下载：* 在新客户端 ID 旁边点击下载（JSON）图标，保存并通过回复文件使用 `.gauth import`。\n6. *授权：* 点击下方链接进行授权：\n{0}\n\n7. *完成：* 登录，接受『未验证应用『警告（点击『高级『>『转到 Levanter『），从重定向后的地址栏复制完整 URL，然后发送：\n`.gauth code <复制的URL>`",
++      "prompt": "*Google 身份验证设置指南：*\n\n1. *创建项目：* 访问 https://console.cloud.google.com/，点击『选择项目『>『新建项目『，命名为『Shubham Md Lite『后点击『创建『。\n2. *启用 API：* 进入『API 和服务『>『库『，搜索并启用『Google Drive API『、『Google Calendar API『和『Google Tasks API『。\n3. *OAuth 同意：* 进入『API 和服务『>『OAuth 同意屏幕『，选择『外部『，填写必填字段，在『受众群体『部分将您的电子邮件添加到『测试用户『（必须）。\n4. *凭据：* 进入『API 和服务『>『凭据『，点击『创建凭据『>『OAuth 客户端 ID『，选择『桌面应用程序『，命名后点击『创建『。\n5. *下载：* 在新客户端 ID 旁边点击下载（JSON）图标，保存并通过回复文件使用 `.gauth import`。\n6. *授权：* 点击下方链接进行授权：\n{0}\n\n7. *完成：* 登录，接受『未验证应用『警告（点击『高级『>『转到 Shubham Md Lite『），从重定向后的地址栏复制完整 URL，然后发送：\n`.gauth code <复制的URL>`",
+       "success": "身份验证成功！",
+       "import_success": "`credentials.json` 导入成功！现在使用 `.gauth auth` 进行授权。",
+       "import_reply": "请回复 `credentials.json` 文件。",
+@@ -1012,7 +1012,7 @@
+       "uploading": "正在将媒体上传到 Drive...",
+       "not_authorized": "未授权，请使用 \"backup auth\"。",
+       "list": "*Google Drive 文件：*\n\n{0}",
+-      "list_empty": "Levanter 文件夹中未找到文件。",
++      "list_empty": "Shubham Md Lite 文件夹中未找到文件。",
+       "deleted": "文件删除成功！",
+       "invalid_id": "请提供有效的文件 ID。",
+       "error": "*错误：* {0}",
+diff --git a/package.json b/package.json
+index ea32415..cc20e4f 100644
+--- a/package.json
++++ b/package.json
+@@ -1,14 +1,14 @@
+ {
+-  "name": "levanter",
++  "name": "shubham-md-lite",
+   "version": "6.2.7",
+-  "description": "Levanter — a powerful multi-session WhatsApp bot built on Baileys, with a plugin system, group moderation, media tools, and an API for sending and receiving messages via webhooks.",
++  "description": "Shubham Md Lite — a powerful multi-session WhatsApp bot built on Baileys, with a plugin system, group moderation, media tools, and an API for sending and receiving messages via webhooks.",
+   "keywords": [
+     "whatsapp",
+     "whatsapp-bot",
+     "whatsapp-api",
+     "whatsapp-automation",
+     "baileys",
+-    "levanter",
++    "shubham-md-lite",
+     "wa-bot",
+     "chatbot",
+     "bot",
+@@ -24,9 +24,9 @@
+   ],
+   "main": "index.js",
+   "scripts": {
+-    "start": "pm2 start . --attach --name levanter",
+-    "docker": "pm2-runtime start . --name levanter",
+-    "stop": "pm2 stop levanter",
++    "start": "pm2 start . --attach --name shubham-md-lite",
++    "docker": "pm2-runtime start . --name shubham-md-lite",
++    "stop": "pm2 stop shubham-md-lite",
+     "postinstall": "node -e \"try { require('sharp') } catch (e) { process.exit(1); }\" || yarn add --ignore-engines sharp@0.34.5"
+   },
+   "author": "",
+diff --git a/web/DEPLOYMENT.md b/web/DEPLOYMENT.md
+index b9be463..143191a 100644
+--- a/web/DEPLOYMENT.md
++++ b/web/DEPLOYMENT.md
+@@ -12,7 +12,7 @@ The code is already pushed. Go to: https://github.com/mistershubhamkumar/shubham
+ 4. Connect your GitHub repo `mistershubhamkumar/shubham-x-md`
+ 
+ ### Step 3: Configure Render
+-- **Name**: `levanter-device-dashboard`
++- **Name**: `shubham-md-lite-dashboard`
+ - **Root Directory**: `web`
+ - **Build Command**: `npm install`
+ - **Start Command**: `npm start`
+@@ -25,7 +25,7 @@ The code is already pushed. Go to: https://github.com/mistershubhamkumar/shubham
+ ### Step 4: Deploy
+ Click "Create Web Service" → Render auto-deploys
+ 
+-**Your URL will be**: `https://levanter-device-dashboard.onrender.com`
++**Your URL will be**: `https://shubham-md-lite-dashboard.onrender.com`
+ 
+ ---
+ 
+@@ -43,7 +43,7 @@ heroku login
+ ### Step 3: Create Heroku App
+ ```bash
+ cd web
+-heroku create levanter-device-dashboard
++heroku create shubham-md-lite-dashboard
+ ```
+ 
+ ### Step 4: Set Environment Variables
+@@ -59,7 +59,7 @@ heroku config:set NODE_ENV=production
+ git push heroku master
+ ```
+ 
+-**Your URL will be**: `https://levanter-device-dashboard.herokuapp.com`
++**Your URL will be**: `https://shubham-md-lite-dashboard.herokuapp.com`
+ 
+ ---
+ 
+@@ -154,7 +154,7 @@ EOF
+ ### Step 5: Start with PM2
+ ```bash
+ npm install -g pm2
+-pm2 start server.js --name "levanter-device-dashboard"
++pm2 start server.js --name "shubham-md-lite-dashboard"
+ pm2 save
+ pm2 startup
+ ```
+@@ -211,7 +211,7 @@ Your site: `http://your-domain.com`
+    ```
+ 7. **Click Deploy** ✅
+ 
+-**Your live site**: `https://levanter-device-dashboard.onrender.com`
++**Your live site**: `https://shubham-md-lite-dashboard.onrender.com`
+ 
+ ---
+ 
+@@ -220,7 +220,7 @@ Your site: `http://your-domain.com`
+ After deployment, update your bot's `.env`:
+ 
+ ```env
+-DEVICE_DASHBOARD_URL=https://levanter-device-dashboard.onrender.com
++DEVICE_DASHBOARD_URL=https://shubham-md-lite-dashboard.onrender.com
+ API_MODE=true
+ API_KEY=your-secret-key
+ ```
+@@ -238,7 +238,7 @@ The dashboard will now connect to your live bot! 🎉
+ 
+ ### Check Logs on VPS:
+ ```bash
+-pm2 logs levanter-device-dashboard
++pm2 logs shubham-md-lite-dashboard
+ ```
+ 
+ ---
+@@ -258,7 +258,7 @@ kill -9 <PID>
+ 
+ ### Need to restart?
+ ```bash
+-pm2 restart levanter-device-dashboard
++pm2 restart shubham-md-lite-dashboard
+ # or on Render: just push a new commit
+ ```
+ 
+@@ -268,4 +268,4 @@ pm2 restart levanter-device-dashboard
+ 
+ Your WhatsApp Device Connection Dashboard is live!
+ 
+-📱 Open the URL and start connecting WhatsApp devices to your Levanter bot.
++📱 Open the URL and start connecting WhatsApp devices to your Shubham Md Lite bot.
+diff --git a/web/package.json b/web/package.json
+index 2adbd5a..d97c88e 100644
+--- a/web/package.json
++++ b/web/package.json
+@@ -1,7 +1,7 @@
+ {
+-  "name": "levanter-device-connector",
++  "name": "shubham-md-lite-device-connector",
+   "version": "1.0.0",
+-  "description": "WhatsApp Device Connection Website for Levanter Bot",
++  "description": "WhatsApp Device Connection Website for Shubham Md Lite Bot",
+   "main": "server.js",
+   "scripts": {
+     "start": "node server.js",
+-- 
+2.39.5
+
